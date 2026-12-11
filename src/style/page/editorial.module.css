@@ -1,0 +1,24 @@
+.editions,.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.editions article,.outcomes article,.guideFigure,.routeStrip>li{min-width:0;border:1px solid #5c3c51;border-radius:9px;background:linear-gradient(145deg,#291c31,#1d1424)}
+.editions article,.outcomes article{padding:clamp(14px,2.5vw,24px)}
+.editions article{display:flex;flex-direction:column;align-items:flex-start}
+.editions article:last-child{border-color:#a26e6e;background:radial-gradient(ellipse at top right,#51303e,#251729 62%)}
+.editions h3,.outcomes h3{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.75rem)}
+.editions strong{font:750 clamp(1.6rem,4vw,2.35rem)/1 var(--display);color:var(--gold);font-variant-numeric:lining-nums}
+.editions strong small{font:600 .7rem var(--sans)}
+.editions p,.outcomes p{color:var(--muted);line-height:1.6}
+.editions a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.editions a:hover{text-decoration:underline}
+.outcomes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.outcomes article:last-child{border-color:#9c6f68}
+.guideFigure{margin:15px 0 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(7rem,1fr);gap:clamp(9px,2vw,20px);align-items:center;padding:12px}
+.guideFigure img{display:block;margin-inline:auto;width:min(100%,11rem);height:auto;max-height:210px;object-fit:contain}
+.guideFigure figcaption{color:var(--muted);line-height:1.55}
+.routeStrip{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0}
+.routeStrip>li,.routeStrip>li+li{margin:0;padding:12px;min-width:0}
+.routeStrip img{display:block;margin-inline:auto;width:min(100%,7rem);height:auto;max-height:140px;object-fit:contain;margin-bottom:8px}
+.routeStrip a{display:block;font-weight:700}
+.routeStrip small{display:block;margin-top:4px;color:var(--muted)}
+.articleCover{margin-bottom:8px}
+@media(max-width:1024px){.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.editions{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.routeStrip>li,.routeStrip>li+li{padding:8px}.routeStrip small{font-size:.73rem}.guideFigure{grid-template-columns:minmax(0,1fr) minmax(7rem,1fr)}}

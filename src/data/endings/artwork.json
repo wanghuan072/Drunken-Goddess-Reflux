@@ -1,0 +1,57 @@
+{
+  "perdition": {
+    "src": "/images/endings/perdition.webp",
+    "width": 1440,
+    "height": 809
+  },
+  "lussuria": {
+    "src": "/images/endings/lussuria.webp",
+    "width": 1440,
+    "height": 809
+  },
+  "riveder-le-stelle": {
+    "src": "/images/endings/riveder-le-stelle.webp",
+    "width": 780,
+    "height": 560
+  },
+  "cocytus": {
+    "src": "/images/endings/cocytus.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "darling-died": {
+    "src": "/images/endings/darling-died.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "self-pollution": {
+    "src": "/images/endings/self-pollution.webp",
+    "width": 448,
+    "height": 800
+  },
+  "pandoras-box": {
+    "src": "/images/endings/pandoras-box.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "behold-hell-is-within-you": {
+    "src": "/images/endings/behold-hell-is-within-you.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "goddess-regained": {
+    "src": "/images/endings/goddess-regained.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "paradise-lost": {
+    "src": "/images/endings/paradise-lost.webp",
+    "width": 1440,
+    "height": 810
+  },
+  "a-toast-to-hell": {
+    "src": "/images/endings/a-toast-to-hell.webp",
+    "width": 1440,
+    "height": 810
+  }
+}

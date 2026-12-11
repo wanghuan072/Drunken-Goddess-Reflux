@@ -1,0 +1,131 @@
+[
+  {
+    "slug": "perdition",
+    "name": "Perdition",
+    "type": "Bad End",
+    "description": "Lose a duel when no candles remain.",
+    "steps": [
+      "Enter a duel with no candles left. A fresh save starts with zero.",
+      "Reach your intoxication limit while Femme stays below hers. If you both hit your limits, the duel restarts instead."
+    ],
+    "verificationStatus": "official"
+  },
+  {
+    "slug": "lussuria",
+    "name": "Lussuria",
+    "type": "Bad End",
+    "description": "Return to Femme’s room three times.",
+    "steps": [
+      "Win by Overkill in story Level 3 or later.",
+      "Use the door behind the bar while Femme is resting.",
+      "Repeat the One Night visit twice more in the same run. The third visit triggers the ending."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "cocytus",
+    "name": "Cocytus",
+    "type": "Bad End",
+    "description": "Open the exit with the two keys and the complete Cursed Soul set.",
+    "steps": [
+      "Recover both keys through the story.",
+      "Lose duels while you still have a candle to spend. Each time you wake up in the restroom, check the mirror for the next Cursed Soul until you have all three.",
+      "When you have both keys and all three Cursed Souls, sit at the bar and choose to open the door."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "darling-died",
+    "name": "Darling Died",
+    "type": "Bad End",
+    "description": "Fall on the restroom stairs after a severe defeat.",
+    "steps": [
+      "With at least one candle left, lose a duel by finishing ten or more above your limit while Femme stays below hers.",
+      "Leave the restroom by the stairs to the bar. The fall isn’t guaranteed, so repeat the loss if you make it back safely."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "self-pollution",
+    "name": "Self-Pollution",
+    "type": "Bad End",
+    "description": "Use Cool Off to lower your maximum intoxication. The exact trigger hasn’t been confirmed in-game for this guide.",
+    "steps": [
+      "Watch your maximum intoxication, the number on the right of the meter. Lv. 1 Cool Off takes three off that number each time you use it.",
+      "Player reports point to reaching a maximum of zero or less and then going to pick a glass. Plan around the cap. Three plays can leave it above zero."
+    ],
+    "verificationStatus": "unverified"
+  },
+  {
+    "slug": "pandoras-box",
+    "name": "Pandora’s Box",
+    "type": "Bad End",
+    "description": "Investigate Femme’s three paintings.",
+    "steps": [
+      "Inspect the painting in Femme’s room before leaving your first or second One Night visit.",
+      "Lose a duel with a candle left and inspect the restroom painting before going back upstairs.",
+      "Finish at the painting near the suit of armour."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "behold-hell-is-within-you",
+    "name": "Behold, Hell Is Within You",
+    "type": "Bad End",
+    "description": "Attempt to shut Hell without the third key.",
+    "steps": [
+      "Win three Level 3 showdowns to get both keys back.",
+      "Without the fragment, see Riveder Le Stelle first. Then return to the stool and choose to close Hell.",
+      "If you already have the fragment, choose to close Hell and then pick Fear the pain of reality."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "riveder-le-stelle",
+    "name": "Riveder Le Stelle",
+    "type": "True End?",
+    "description": "Try the exit after recovering the two original keys.",
+    "steps": [
+      "Win three Level 3 showdowns so Femme returns both keys.",
+      "Sit at the bar and choose to open the door before you collect the third Cursed Soul. With all three, that same choice leads to Cocytus."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "goddess-regained",
+    "name": "Goddess Regained",
+    "type": "True End",
+    "description": "Carry the Goddess Fragment to the last choice and close Hell.",
+    "steps": [
+      "Get both initial keys and the Goddess Fragment.",
+      "At the stool, choose to close Hell and accept the pain of reality.",
+      "Win the three Level 4 duels.",
+      "Select Close Hell at the final glass and confirm your choice."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "paradise-lost",
+    "name": "Paradise Lost",
+    "type": "Happy End",
+    "description": "Take the other glass after the Level 4 finale.",
+    "steps": [
+      "Get both keys and the Goddess Fragment.",
+      "Enter Level 4 via the close-Hell branch and win three duels.",
+      "Pick Keep Toasting at the final choice and confirm. This opens 99 Showdowns in Hell from the title screen."
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "a-toast-to-hell",
+    "name": "A Toast to Hell",
+    "type": "Happy End",
+    "description": "Finish the postgame showdown mode.",
+    "steps": [
+      "Unlock Paradise Lost.",
+      "Open 99 Showdowns in Hell from the title screen.",
+      "Reach showdown 99 and win it to see the ending."
+    ],
+    "verificationStatus": "reported"
+  }
+]

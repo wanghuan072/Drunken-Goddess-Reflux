@@ -1,0 +1,22 @@
+@font-face{font-family:"Bodoni Moda";src:url("/fonts/bodoni-moda-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("/fonts/bodoni-moda-italic-latin.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--bg:#120b15;--header:#190f20;--surface:#25182b;--primary:#d94c91;--accent:#ff9dce;--gold:#f4ce99;--border:#68405f;--text:#fff2fa;--muted:#d9c3d7;--display:"Bodoni Moda",Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 52% 10%,#26132a 0,transparent 56%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5}
+main{min-height:65vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+h1,main :is(h2,h3){font-style:italic;font-weight:550;font-optical-sizing:auto;text-wrap:balance}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button:disabled{cursor:default;opacity:.65}
+input:not([type=checkbox]),select,textarea{border:1px solid var(--border);background:#160e1b;border-radius:7px;padding:8px 10px;min-width:0;max-width:100%}
+input[type=checkbox]{accent-color:#dc569a}
+progress{accent-color:#dc569a;max-width:100%}
+:focus-visible{outline:2px solid #ffb5db;outline-offset:4px}
+::selection{background:#ae3a7a;color:#fff}
+.container{width:100%;max-width:1400px;margin-inline:auto;padding-inline:24px}
+.sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;z-index:30;top:8px;left:8px;padding:8px 14px;background:#6f2655}
+@media(max-width:768px){.container{padding-inline:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

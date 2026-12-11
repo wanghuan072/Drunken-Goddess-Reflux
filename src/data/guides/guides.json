@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "best-cards",
+    "name": "Best Cards & Drinking Combinations",
+    "type": "Strategy",
+    "description": "Work out which glass you can survive, then use Check, Double-Fist or Bell of Confusion to give Femme the shot she needs for Overkill.",
+    "sections": [
+      [
+        "Decide what this turn needs",
+        "At 10/14, a 4 makes you lose if Femme stays below her limit. A 1 is safe. Now check her meter: at 26/30, she needs 4 for a regular win or 14 for Overkill. With glasses worth 1, 5 and 9, leaving either strong glass wins if she drinks it. To get Overkill you’ll need a card that gives her both or boosts one of them. If none of the glasses is safe for you, use the first free Change before you Lock In."
+      ],
+      [
+        "Put setup before selection",
+        "Use Check on a set of 1, 1 and 9. If it reveals the 9, you can pick either of the others safely. If it reveals a 1, you’ve found a safe pick, but you still can’t tell which of the two hidden glasses holds the 9. Finish revealing or changing glasses before you play Double-Fist, Bell of Confusion or Pukey Kiss. Those cards send you straight to the pick."
+      ],
+      [
+        "Build around the unlock you need",
+        "If you want to boost one glass, buy Greedy Soul I and drink Mammotreau to draw Demon’s Blessing. If one glass won’t be enough, Slothful Soul I adds Belphemead so you can draw Bell of Confusion. At Lv. 1, Bell can fail. Before you commit, check what happens if Femme drinks only one of the two remaining glasses. You can test both results in the Card Lab below."
+      ],
+      [
+        "How to get an Overkill",
+        "With Femme at 20/36, aim for 46 on her meter. A Lv. 1 Demon’s Blessing makes a 9 worth 18. On its own, that puts her at 38/36 for a regular win. If Bell succeeds and she also drinks an 8, she reaches 46/36 exactly. Pick a glass you can survive before counting that finish. If you reach your own limit too, the result is a draw."
+      ],
+      [
+        "Adapt to the active Deception",
+        "Check the rule in play before using any example below. A glass that fits during a normal turn can push you to your limit under Double or Triple. Brain Fog adds 20 to card requirements. If a card you expected to use is greyed out, read the requirement in your hand before committing to those bottles."
+      ]
+    ],
+    "links": [
+      "/cards",
+      "/wiki/drinks",
+      "/wiki/souls",
+      "/wiki/deceptions",
+      "/guides/goddess-fragment",
+      "/game-info/gameplay"
+    ],
+    "verificationStatus": "reported"
+  },
+  {
+    "slug": "goddess-fragment",
+    "name": "How to Get the Goddess Fragment",
+    "type": "Secrets",
+    "description": "Visit Femme’s room after an Overkill, unlock Asmoretto, then use Pukey Kiss in a duel you win and pick up the Goddess Fragment.",
+    "sections": [
+      [
+        "Reach Femme’s room",
+        "In story Level 3, win by finishing at least ten above Femme’s limit while staying below your own. Before you sit back down, go to the door behind the bar and enter her room. Finish the first One Night visit. That visit opens the Lustful Soul I route. If you’re also aiming for Pandora’s Box, inspect the painting before leaving."
+      ],
+      [
+        "Unlock Asmoretto",
+        "After the room visit, check the glowing objects in the bar between duels for Lustful Soul I. Budget 50 coins for it. When Asmoretto shows up in the bottle set, Lock In and pick it yourself to get Pukey Kiss on the next draw. Asmoretto is normally 1 ABV. Check the active rule before taking it, especially if you’re one or two points from your limit."
+      ],
+      [
+        "Play Pukey Kiss",
+        "With a limit of 25, you need at least 21 intoxication to play Lv. 1 Pukey Kiss. Use Check or any glass modifier first. Once you play the kiss, you go straight to the pick. A strong positive-ABV glass helps finish the match while keeping your current meter where it is. If the duel continues, Lv. 1 leaves you with an empty hand on the next draw."
+      ],
+      [
+        "Finish the same duel",
+        "Win the same match. You can finish on a later turn after the kiss has worn off. When Femme brings up the fragment after the win, click it before you move on. If you’re planning around Water, the −3 interaction when you pick it yourself is still unconfirmed. Use a positive-ABV pick for the worked turn."
+      ],
+      [
+        "Check your route before the finale",
+        "Before you choose to close Hell at the Level 3 stool, check that you’ve recovered the Silver and Golden Keys and picked up the Goddess Fragment as a third item. If you only have the two keys, go back to the fragment route before making that choice. Follow the Goddess Regained walkthrough below when you’re ready to see the finale choices."
+      ]
+    ],
+    "links": [
+      "/wiki/progression#goddess-fragment",
+      "/wiki/souls#lustful-soul-i",
+      "/wiki/drinks#asmoretto",
+      "/cards/pukey-kiss",
+      "/endings#goddess-regained"
+    ],
+    "verificationStatus": "reported"
+  }
+]

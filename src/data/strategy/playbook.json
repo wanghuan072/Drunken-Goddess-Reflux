@@ -1,0 +1,588 @@
+{
+  "tactics": [
+    {
+      "id": "safe-pour",
+      "name": "One safe glass in a lethal set",
+      "goal": "Survival",
+      "meters": [
+        10,
+        14,
+        18,
+        27
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "check",
+        "breakthrough"
+      ],
+      "steps": "Reveal a glass. Take the 1 if you find it. If you reveal a dangerous glass and cannot locate the 1, use Breakthrough when available and decide which glass to remove based on what Femme needs.",
+      "lesson": "With a four-point gap, the 5 and 9 both lose the round. Check only shows one glass at base level. The safe choice exists even if the revealed glass is wrong.",
+      "mode": "check"
+    },
+    {
+      "id": "feed-the-strongest",
+      "name": "Leave Femme the strongest glass",
+      "goal": "Control",
+      "meters": [
+        10,
+        20,
+        19,
+        28
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "check",
+        "double-fist"
+      ],
+      "steps": "Locate the 9 before playing Double-Fist, then take the other two if both fit under your limit.",
+      "lesson": "The 1 and 5 add six, which you can absorb here. Leaving the 9 brings Femme to 28. If your gap were six, the same play would draw.",
+      "mode": "double-fist"
+    },
+    {
+      "id": "two-glass-finish",
+      "name": "Turn two strong glasses into a finish",
+      "goal": "Overkill",
+      "meters": [
+        14,
+        25,
+        26,
+        30
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "check",
+        "bell-of-confusion"
+      ],
+      "steps": "Reveal the 1 first, then play Bell and choose the 1. If it succeeds, both remaining glasses go to Femme.",
+      "lesson": "The 5 and 9 add 14. Femme reaches 40, exactly ten above her cap. If Bell fails, either remaining glass still wins in this example, but neither produces Overkill.",
+      "mode": "bell"
+    },
+    {
+      "id": "amplify",
+      "name": "Amplify a revealed strong glass",
+      "goal": "Overkill",
+      "meters": [
+        16,
+        28,
+        26,
+        33
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "check",
+        "demons-blessing",
+        "double-fist"
+      ],
+      "steps": "Identify the 9 with Check, target it with Demon’s Blessing, then use Double-Fist last to leave that glass for Femme.",
+      "lesson": "A base ×2 makes the 9 worth 18. With the two lower glasses you reach 22 while Femme reaches 44. The ordinary single-glass line can still leave her the unboosted 5.",
+      "mode": "blessing-double"
+    },
+    {
+      "id": "recover-room",
+      "name": "Buy breathing room before choosing",
+      "goal": "Survival",
+      "meters": [
+        19,
+        24,
+        19,
+        29
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "cool-off",
+        "check"
+      ],
+      "steps": "Play Cool Off if lowering the cap is worth the space it buys. Recompute your gap and use Check to find a tolerable glass.",
+      "lesson": "The base effect models 19/24 becoming 11/21. That creates ten points of room, so even a 9 stays below the new limit. You would have reached the old cap on a 5.",
+      "mode": "cool-off"
+    },
+    {
+      "id": "fragment-route",
+      "name": "Pukey Kiss · redirect your shot",
+      "goal": "Story route",
+      "meters": [
+        21,
+        25,
+        35,
+        39
+      ],
+      "glasses": [
+        1,
+        5,
+        9
+      ],
+      "cards": [
+        "pukey-kiss"
+      ],
+      "steps": "Use Check or a glass modifier before Pukey Kiss if you have it. Then activate the kiss and select the strong glass. Femme’s own selection still comes from the remaining glasses.",
+      "lesson": "Your meter stays at 21. If you take the 9 and Femme takes the 5, the base model gives her 35 + 9 + 5 = 49, an Overkill. If she takes the 1, she reaches 45, an ordinary win.",
+      "mode": "pukey-kiss"
+    }
+  ],
+  "cards": {
+    "check": {
+      "role": "Information",
+      "example": {
+        "title": "Find the two safe glasses with one reveal",
+        "setup": "You 10/14 · Femme 18/27 · Glasses 1, 1 and 9 ABV",
+        "steps": [
+          "Use Check on any glass. If it reveals the 9, you now know both other glasses are worth 1.",
+          "Take either 1 to reach 11/14. Femme can reach 27/27 if she takes the 9, or 19/27 if she takes the other 1.",
+          "If Check reveals a 1 instead, you already have a safe pick. The other two positions are still unknown."
+        ]
+      },
+      "pairing": {
+        "card": "double-fist",
+        "description": "If Check finds the 9 in this lineup, you can take both 1s with Double-Fist. You stay at 12/14 and Femme gets the 9, which ends the duel."
+      },
+      "use": "Reveal first if knowing a single position changes the choice. On a set with two identical drinks, revealing the odd drink identifies every ABV by elimination.",
+      "pitfall": "If the first result is one of the duplicates, the odd drink still has two possible positions.",
+      "upgrade": "Lost Soul I–III",
+      "ranks": [
+        [
+          1,
+          "Reveal one glass"
+        ],
+        [
+          13,
+          "30% chance to reveal another random glass"
+        ],
+        [
+          25,
+          "60% chance to reveal another random glass"
+        ],
+        [
+          37,
+          "90% chance to reveal another random glass"
+        ]
+      ]
+    },
+    "double-fist": {
+      "role": "Selection",
+      "example": {
+        "title": "Leave Femme exactly what she needs to lose",
+        "setup": "You 10/20 · Femme 19/28 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Find the 9, then add the other two glasses. The 1 and 5 add 6, which fits under your ten-point gap.",
+          "Play Double-Fist and take the 1 and 5. You reach 16/20 and the remaining 9 takes Femme to 28/28.",
+          "Run the same numbers at 14/20 and you also hit your cap. At Lv. 1 that changes the win to a draw."
+        ]
+      },
+      "pairing": {
+        "card": "demons-blessing",
+        "description": "Boost the glass you plan to leave behind before you play Double-Fist. The card starts glass selection immediately. Add your two drinks at full strength when the win depends on surviving."
+      },
+      "use": "Use Check to identify the drink you want Femme to take. Add the two other ABVs before playing this card.",
+      "pitfall": "Two safe single drinks can be a lethal pair. A total equal to your gap reaches the cap.",
+      "upgrade": "Lost Soul I–III",
+      "ranks": [
+        [
+          2,
+          "Take two glasses"
+        ],
+        [
+          14,
+          "10% chance to halve the intoxication gained from the two glasses"
+        ],
+        [
+          26,
+          "25% chance to halve the intoxication gained from the two glasses"
+        ],
+        [
+          38,
+          "50% chance to halve the intoxication gained from the two glasses"
+        ]
+      ]
+    },
+    "cool-off": {
+      "role": "Defense",
+      "example": {
+        "title": "Make room for a 9 when your gap is only 5",
+        "setup": "You 19/24 · Femme 19/29 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Before Cool Off, both the 5 and the 9 put you at or above your limit. Your only safe pick is the 1.",
+          "Play Lv. 1 Cool Off. Your meter drops by 8 and your limit drops by 3, leaving you at 11/21.",
+          "The 9 now leaves you at 20/21. If you only need to survive, taking the 1 leaves more room for the next turn."
+        ]
+      },
+      "pairing": {
+        "card": "check",
+        "description": "Use Check to find a low glass if the lower limit leaves you with a tight pick. If Check already found a safe shot and you have room for another turn, consider saving Cool Off."
+      },
+      "use": "Recalculate after both the current total and your limit change. The base effect can gain five points of headroom when the full decrease applies.",
+      "pitfall": "At very low intoxication the benefit shrinks. Repeated use also reduces future headroom.",
+      "upgrade": "Lost Soul I–III",
+      "ranks": [
+        [
+          2,
+          "Current −8, limit −3"
+        ],
+        [
+          14,
+          "Current −8, limit −2"
+        ],
+        [
+          26,
+          "Current decreases by 8, limit decreases by 1"
+        ],
+        [
+          38,
+          "Current decreases by 10, limit decreases by 1"
+        ]
+      ]
+    },
+    "demons-blessing": {
+      "role": "Overkill",
+      "example": {
+        "title": "Turn a 9 into an Overkill finish",
+        "setup": "You 16/28 · Femme 26/33 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Identify the 9, then use Lv. 1 Demon’s Blessing to make it worth 18. Femme’s Overkill target is 43.",
+          "Use Double-Fist to take the 1 and 5. Those two leave you at 22/28 and force the boosted glass onto Femme.",
+          "Femme reaches 44/33. With a single pick of the 1, she could take the 5 instead and stay in the duel at 31/33."
+        ]
+      },
+      "pairing": {
+        "card": "double-fist",
+        "description": "Only commit after you identify the boosted glass and check that the two you’ll drink fit. A single safe glass is enough if you use Bell of Confusion instead, but Bell can fail below MAX."
+      },
+      "use": "Find the strongest glass first. Multiply that one, then reserve it for Femme with a safe selection or a suitable terminal card.",
+      "pitfall": "A boosted drink still on your side can turn an easy round into a defeat. With two remaining choices Femme can take the unboosted one.",
+      "upgrade": "Greedy Soul II–IV",
+      "ranks": [
+        [
+          10,
+          "×2"
+        ],
+        [
+          22,
+          "×3"
+        ],
+        [
+          34,
+          "×4"
+        ],
+        [
+          46,
+          "×5"
+        ]
+      ]
+    },
+    "bell-of-confusion": {
+      "role": "Overkill",
+      "example": {
+        "title": "Set up a win even if the bell fails",
+        "setup": "You 14/25 · Femme 26/30 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Find the 1, ring the bell and pick that glass. You finish the turn at 15/25.",
+          "If Bell succeeds, the 5 and 9 take Femme to 40/30, exactly her Overkill target.",
+          "If Bell fails, she takes just one. Either glass still wins the duel for you, at 31/30 or 35/30."
+        ]
+      },
+      "pairing": {
+        "card": "check",
+        "description": "Reveal the glass you want for yourself before ringing the bell. With a six-point gap, accidentally taking the 9 can cost you the round even if Bell succeeds."
+      },
+      "use": "Look for one safe glass and two strong glasses. Apply any reveal or glass modifier before Bell sends you to selection.",
+      "pitfall": "Check the single-glass fallback before committing. Base Bell can fail, and the failure rate drops with upgrades.",
+      "upgrade": "Slothful Soul II–IV",
+      "ranks": [
+        [
+          10,
+          "50% failure"
+        ],
+        [
+          22,
+          "30% failure"
+        ],
+        [
+          34,
+          "10% failure"
+        ],
+        [
+          46,
+          "0% failure"
+        ]
+      ]
+    },
+    "breakthrough": {
+      "role": "Defense",
+      "example": {
+        "title": "Break the weak glass so either remaining pick wins",
+        "setup": "You 10/14 · Femme 23/28 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Femme needs 5 to hit her limit. If the 1 stays on the table, she has a pick that keeps her in the duel.",
+          "Find and break the 1. You skip your drink and stay at 10/14.",
+          "Femme has the 5 and 9 left. She reaches 28/28 or 32/28, so both choices win."
+        ]
+      },
+      "pairing": {
+        "card": "check",
+        "description": "Use Check first if breaking the wrong glass would cost you the finish. If your only goal is to skip your drink, you can save Check for a later turn."
+      },
+      "use": "Skip your drink when even the weakest glass reaches your limit. If you still want a finish, preserve the highest usable glass for Femme.",
+      "pitfall": "Removing the strongest glass can save you but also remove your only winning line. Check first if the positions matter.",
+      "upgrade": "Wrathful Soul II–IV",
+      "ranks": [
+        [
+          2,
+          "Break one glass and skip your drink"
+        ],
+        [
+          14,
+          "50% chance to draw one Check in the next draw phase"
+        ],
+        [
+          26,
+          "Draw one Check in the next draw phase"
+        ],
+        [
+          38,
+          "Draw two Checks in the next draw phase"
+        ]
+      ]
+    },
+    "doping": {
+      "role": "Preparation",
+      "example": {
+        "title": "Use a drink you already took to make the next one fit",
+        "setup": "You 5/10 · One glass already drunk · Next pick 5 ABV",
+        "steps": [
+          "With one glass already drunk, Lv. 1 Doping gives you one Lv. 1 Demon’s Liver.",
+          "While that status is active, taking the 5 adds 4 to your meter. You reach 9/10 and survive.",
+          "If you had already drunk two glasses, Lv. 1 Doping would generate two Lv. 1 cards. Check which effects are active when you pick."
+        ]
+      },
+      "pairing": {
+        "card": "demons-liver",
+        "description": "Doping gives you the status. Demon’s Liver changes how much the glass adds. Look at the active rank before you spend a turn relying on its reduction."
+      },
+      "use": "Play it after you have drunk enough glasses to make the generated cards useful. It draws one matching-rank Demon's Liver per glass already drunk.",
+      "pitfall": "Only use the reduction shown on the generated status cards when planning the next shot.",
+      "upgrade": "Gluttonous Soul II–IV",
+      "ranks": [
+        [
+          1,
+          "Draw one matching-rank Demon's Liver per glass already drunk. Each reduces gain per glass by 1."
+        ],
+        [
+          13,
+          "Draw one matching-rank Demon's Liver per glass already drunk. Each reduces gain per glass by 2."
+        ],
+        [
+          25,
+          "Draw one matching-rank Demon's Liver per glass already drunk. Each reduces gain per glass by 3."
+        ],
+        [
+          37,
+          "Draw one matching-rank Demon's Liver per glass already drunk. Each reduces gain per glass by 4."
+        ]
+      ]
+    },
+    "demons-liver": {
+      "role": "Defense",
+      "example": {
+        "title": "Keep a five-point drink below your cap",
+        "setup": "You 10/15 · One active Lv. 1 Demon’s Liver · Known glass 5 ABV",
+        "steps": [
+          "Your gap is 5. With no modifier, the 5 reaches your limit.",
+          "With the Lv. 1 status active, it adds 4 and leaves you at 14/15.",
+          "If the duel continues, check the status again before picking. Even a 1 reaches your limit at 14/15 once the effect wears off."
+        ]
+      },
+      "pairing": {
+        "card": "cool-off",
+        "description": "A single Lv. 1 Demon’s Liver is enough for the 5 in this example. If your options are stronger or the effect has expired, Cool Off can buy room by changing both numbers on your meter."
+      },
+      "use": "Check the reduction shown in your hand, then compare the adjusted drink against your remaining capacity.",
+      "pitfall": "Use the reduction shown on the status card when estimating your next drink.",
+      "upgrade": "Doping",
+      "ranks": [
+        [
+          "From Doping",
+          "Intoxication gained per glass decreases by 1. Expires after two turns."
+        ],
+        [
+          "From Doping",
+          "Intoxication gained per glass decreases by 2. Expires after two turns."
+        ],
+        [
+          "From Doping",
+          "Intoxication gained per glass decreases by 3. Expires after two turns."
+        ],
+        [
+          "From Doping",
+          "Intoxication gained per glass decreases by 4. Expires after two turns."
+        ]
+      ]
+    },
+    "heaven-or-hell": {
+      "role": "Glass modifier",
+      "example": {
+        "title": "Flip a risky glass while keeping a safe fallback",
+        "setup": "You 10/14 · You know the positions of a 1 and a 5",
+        "steps": [
+          "Use Heaven or Hell on the 5 and keep the 1 in reserve.",
+          "If it turns into Water, take that glass to go to 7/14. The known 1 stays on the table.",
+          "If it turns into Hellspirytus, taking it would put you at 19/14. Pick the 1 to stay at 11/14 and leave the 9 available to Femme."
+        ]
+      },
+      "pairing": {
+        "card": "check",
+        "description": "Find a safe glass before spending the coin flip on a different one. If you already have the only safe option you know about, leave it alone unless both outcomes of the flip work for you."
+      },
+      "use": "Flip only when both Water and Hellspirytus leave you an acceptable line. After the flip, recalculate your planned selection.",
+      "pitfall": "Upgrades give you more time to read the flip by slowing the coin spin.",
+      "upgrade": "Prideful Soul II–IV",
+      "ranks": [
+        [
+          2,
+          "Flip for Water or Hellspirytus at normal coin speed"
+        ],
+        [
+          14,
+          "50% speed"
+        ],
+        [
+          26,
+          "25% speed"
+        ],
+        [
+          38,
+          "10% speed"
+        ]
+      ]
+    },
+    "pukey-kiss": {
+      "role": "Story route",
+      "example": {
+        "title": "Win the duel with a redirected positive shot",
+        "setup": "You 21/25 · Femme 35/39 · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "Your gap is 4, so Lv. 1 Pukey Kiss is available. Find the 9 before playing the kiss if you have Check.",
+          "Select the 9. Your existing total stays at 21 and the 9 goes to Femme’s meter, along with the glass she chooses.",
+          "If Femme takes the 1, she reaches 45/39 for a regular win. The 5 takes her to 49/39 for Overkill. For the Goddess Fragment, a regular win in this duel is enough."
+        ]
+      },
+      "pairing": {
+        "card": "check",
+        "description": "Reveal a positive shot before committing to Pukey Kiss. If the duel continues after Lv. 1, your next hand is empty. The recipient of Water’s −3 when you pick it yourself with the kiss active is still unconfirmed."
+      },
+      "use": "Play it when you can pass a strong glass to Femme. If your limit is 25, you can use the Lv. 1 effect from 21 intoxication. Win that same duel and pick up the Goddess Fragment if you’re after the third key.",
+      "pitfall": "Your existing intoxication stays on your meter. Finish playing setup cards first, because the kiss starts glass selection immediately. The −3 interaction when you pick Water yourself is still unconfirmed.",
+      "upgrade": "Lustful Soul II–IV",
+      "ranks": [
+        [
+          "Within 4 of your limit",
+          "Redirect this turn's gain to Femme and enter glass selection. Next hand is empty."
+        ],
+        [
+          "Within 3 of your limit",
+          "Redirect this turn's gain to Femme and enter glass selection. Next hand contains only 1 Check."
+        ],
+        [
+          "Within 2 of your limit",
+          "Redirect this turn's gain to Femme and enter glass selection. Next hand contains only 2 Checks."
+        ],
+        [
+          "Within 1 of your limit",
+          "Redirect this turn's gain to Femme and enter glass selection. Next hand contains only 3 Checks."
+        ]
+      ]
+    },
+    "resetting-shot": {
+      "role": "Hand",
+      "example": {
+        "title": "Keep a useful reveal before swapping the hand",
+        "setup": "You 8/14 · Glasses 1, 5 and 9 ABV · You hold Check and Resetting Shot",
+        "steps": [
+          "Use Check before the reroll. If it finds the 9, your other two glasses are both safe at this gap.",
+          "If your other eligible cards don’t help you turn that knowledge into a win, use Resetting Shot to replace them. You can still use what you learned from the reveal.",
+          "Check the replacement cards and their requirements before making the pick. An active Demon’s Liver or Bad Buzz stays in your hand."
+        ]
+      },
+      "pairing": {
+        "card": "pukey-kiss",
+        "description": "If you already hold Pukey Kiss and are trying for the Goddess Fragment, keep it for the turn you can win. Resetting Shot can swap it out before you reach the four-point gap."
+      },
+      "use": "Use any useful non-terminal card before exchanging a hand full of unavailable effects. Save the replacement for a turn where fresh information changes the choice.",
+      "pitfall": "Rerolling can discard the only effect you need for a later story objective.",
+      "upgrade": "Envious Soul II–IV",
+      "ranks": [
+        [
+          2,
+          "Replace hand from the eligible pool"
+        ],
+        [
+          14,
+          "25% chance to get Check"
+        ],
+        [
+          26,
+          "50% chance to get Check"
+        ],
+        [
+          38,
+          "Reroll eligible cards and gain one Check"
+        ]
+      ]
+    },
+    "bad-buzz": {
+      "role": "Penalty",
+      "example": {
+        "title": "Spot when the weakest positive shot becomes lethal",
+        "setup": "You 12/14 · One active Lv. 1 Bad Buzz · Glasses 1, 5 and 9 ABV",
+        "steps": [
+          "The 1 would normally leave you at 13/14. Bad Buzz adds 1, so even that glass takes you to 14/14.",
+          "If you haven’t locked in, use Change to look for a better lineup. Check the new glass values with Bad Buzz still factored in.",
+          "If the lineup is already locked and you have Breakthrough available, you can skip taking a glass entirely."
+        ]
+      },
+      "pairing": {
+        "card": "breakthrough",
+        "description": "Skip the shot when every adjusted drink would fill your meter. Choose what to break based on what Femme can drink safely, since her pick still goes through."
+      },
+      "use": "Treat the hand change from Hangover as a warning to check the displayed ABV and your actual remaining room.",
+      "pitfall": "A glass that was safe at face value can put you over the limit.",
+      "upgrade": "Hangover rule",
+      "ranks": [
+        [
+          "From Hangover",
+          "Intoxication gained per glass increases by 1. Expires after two turns."
+        ],
+        [
+          "From Hangover",
+          "Intoxication gained per glass increases by 2. Expires after two turns."
+        ],
+        [
+          "From Hangover",
+          "Intoxication gained per glass increases by 3. Expires after two turns."
+        ],
+        [
+          "From Hangover",
+          "Intoxication gained per glass increases by 4. Expires after two turns."
+        ]
+      ]
+    }
+  }
+}

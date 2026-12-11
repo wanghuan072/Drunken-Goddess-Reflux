@@ -1,0 +1,25 @@
+.figure{margin:0 0 14px}
+.figure figcaption{color:var(--muted);line-height:1.55;margin-bottom:14px}
+.drinks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.drinks li,.drinks li+li{display:grid;grid-template-columns:minmax(7.5rem,1fr) minmax(0,2fr) minmax(4.6rem,auto);align-items:center;gap:10px;margin:0;padding:7px 10px;border-radius:7px;background:#221528}
+.drinks li a{font-weight:650;color:var(--text)}
+.drinks li a:hover{text-decoration:underline}
+.drinks li strong{grid-column:3;justify-self:end;font-variant-numeric:tabular-nums;color:#ffc0e1}
+.drinks li .cool{color:#b9dfff}
+.track{height:12px;position:relative;background:#301e39;border-radius:3px}
+.track::before{content:"";position:absolute;left:25%;height:100%;border-inline-start:1px solid #dfb4d6}
+.positive,.negative{position:absolute;top:2px;bottom:2px}
+.positive{left:25%;background:linear-gradient(90deg,#a74085,#ff8acb);border-radius:0 4px 4px 0}
+.negative{right:75%;background:linear-gradient(90deg,#bbdfff,#6a95d1);border-radius:4px 0 0 4px}
+.tableWrap{overflow:auto;max-height:31rem;border:1px solid var(--border);border-radius:10px}
+.tableWrap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.levelTable{width:100%;min-width:40rem;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.levelTable th,.levelTable td{padding:8px;border-bottom:1px solid #54334f}
+.levelTable thead th{position:sticky;top:0;background:#402643;color:#ffe0f1;font-size:.84rem}
+.levelTable tbody th{color:#ffb6dc}
+.levelTable tbody tr:nth-child(odd){background:#211527}
+.levelTable tbody tr:last-child>*{border-bottom:0}
+.curve{height:clamp(100px,18vw,178px);display:grid;grid-template-columns:repeat(99,minmax(0,1fr));align-items:end;gap:1px;padding:14px 8px 0;border:1px solid var(--border);border-radius:10px 10px 0 0;background:repeating-linear-gradient(to top,#57355066 0 1px,transparent 1px 25%),#211527}
+.curve span{background:linear-gradient(0deg,#7a3d88,#f3a4cf);border-radius:2px 2px 0 0}
+.curve span:last-child{background:#ffbd7d}
+.ticks{display:flex;justify-content:space-between;padding:5px 8px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}

@@ -1,0 +1,1459 @@
+{
+  "cards": [
+    {
+      "slug": "check",
+      "name": "Check",
+      "type": "Basic",
+      "description": "See what’s in one glass before you choose. Higher levels can reveal a second glass.",
+      "verificationStatus": "official",
+      "required": 1
+    },
+    {
+      "slug": "double-fist",
+      "name": "Double-Fist",
+      "type": "Basic",
+      "description": "Drink two glasses and leave the third for Femme. Check the combined ABV before you start the pick.",
+      "verificationStatus": "official",
+      "required": 2
+    },
+    {
+      "slug": "cool-off",
+      "name": "Cool Off",
+      "type": "Basic",
+      "description": "Lower your current intoxication in exchange for a lower limit. At Lv. 1 you lose 8 from your meter and 3 from your limit.",
+      "verificationStatus": "official",
+      "required": 2,
+      "condition": "Base effect: −8 current intoxication and −3 maximum"
+    },
+    {
+      "slug": "demons-blessing",
+      "name": "Demon's Blessing",
+      "type": "House Special",
+      "description": "Boost a glass you want Femme to drink. Lv. 1 doubles its ABV, so check which glass you’re targeting first.",
+      "verificationStatus": "official",
+      "required": 10,
+      "related": [
+        "/wiki/souls/greedy-soul-i",
+        "/wiki/drinks/mammotreau"
+      ],
+      "condition": "Multiplier: ×2 at base, ×3 / ×4 / ×5 after Greedy Soul upgrades"
+    },
+    {
+      "slug": "bell-of-confusion",
+      "name": "Bell of Confusion",
+      "type": "House Special",
+      "description": "Pick one glass for yourself. At Lv. 1, Bell has a 50% chance to make Femme drink both of the others.",
+      "verificationStatus": "official",
+      "required": 10,
+      "related": [
+        "/wiki/souls/slothful-soul-i",
+        "/wiki/drinks/belphemead"
+      ]
+    },
+    {
+      "slug": "breakthrough",
+      "name": "Breakthrough",
+      "type": "House Special",
+      "description": "Smash one glass and skip your drink. Femme still chooses from the two you leave behind.",
+      "verificationStatus": "official",
+      "required": 2,
+      "related": [
+        "/wiki/souls/wrathful-soul-i",
+        "/wiki/drinks/satavodka"
+      ]
+    },
+    {
+      "slug": "doping",
+      "name": "Doping",
+      "type": "House Special",
+      "description": "Draw a Demon’s Liver at the same level as Doping for each glass you’ve already drunk in the duel.",
+      "verificationStatus": "official",
+      "required": 1,
+      "related": [
+        "/wiki/souls/gluttonous-soul-i",
+        "/wiki/drinks/beelzebourbon"
+      ]
+    },
+    {
+      "slug": "demons-liver",
+      "name": "Demon's Liver",
+      "type": "Status",
+      "description": "While Demon’s Liver is active, each glass adds 1 to 4 less intoxication, depending on the card’s level.",
+      "verificationStatus": "official",
+      "condition": "Two-turn effect",
+      "related": [
+        "/cards/doping"
+      ]
+    },
+    {
+      "slug": "heaven-or-hell",
+      "name": "Heaven or Hell",
+      "type": "House Special",
+      "description": "Pick a glass and flip a coin to turn it into Water or Hellspirytus. Check the result before you pick a drink.",
+      "verificationStatus": "official",
+      "required": 2,
+      "related": [
+        "/wiki/souls/prideful-soul-i",
+        "/wiki/drinks/lucifabsinthe"
+      ]
+    },
+    {
+      "slug": "pukey-kiss",
+      "name": "Pukey Kiss",
+      "type": "House Special",
+      "description": "Send your drink’s intoxication gain to Femme and go straight to the pick. Win the same duel to get the Goddess Fragment.",
+      "verificationStatus": "official",
+      "condition": "Player limit minus 4 at base level",
+      "related": [
+        "/wiki/souls/lustful-soul-i",
+        "/wiki/drinks/asmoretto"
+      ]
+    },
+    {
+      "slug": "resetting-shot",
+      "name": "Resetting Shot",
+      "type": "House Special",
+      "description": "Swap the Drunken Deception cards in your hand for random cards. Use the cards you want to keep in play before you reroll the hand.",
+      "verificationStatus": "official",
+      "required": 2,
+      "related": [
+        "/wiki/souls/envious-soul-i",
+        "/wiki/drinks/leviavit"
+      ]
+    },
+    {
+      "slug": "bad-buzz",
+      "name": "Bad Buzz",
+      "type": "Status",
+      "description": "While Bad Buzz is active, each glass adds 1 to 4 more intoxication, depending on the card’s level. Recheck the glass you planned to take.",
+      "verificationStatus": "official",
+      "related": [
+        "/wiki/deceptions/hangover"
+      ],
+      "condition": "Two-turn effect"
+    }
+  ],
+  "drinks": [
+    {
+      "slug": "hellmouth",
+      "name": "Hellmouth",
+      "type": "Base drink",
+      "description": "A low-strength drink in the ordinary bottle pool.",
+      "verificationStatus": "official",
+      "abv": 1
+    },
+    {
+      "slug": "hellquila",
+      "name": "Hellquila",
+      "type": "Base drink",
+      "description": "One of the stronger drinks in the ordinary pool.",
+      "verificationStatus": "official",
+      "abv": 5
+    },
+    {
+      "slug": "water",
+      "name": "Water",
+      "type": "Mixer",
+      "description": "A negative ABV value can reduce intoxication. Water Chaser and Armageddon can put it in the pool.",
+      "verificationStatus": "official",
+      "abv": -3
+    },
+    {
+      "slug": "hellspirytus",
+      "name": "Hellspirytus",
+      "type": "Spirit",
+      "description": "A high-strength option from its namesake rule or a Heaven or Hell conversion.",
+      "verificationStatus": "official",
+      "abv": 9
+    },
+    {
+      "slug": "lucifabsinthe",
+      "name": "Lucifabsinthe",
+      "type": "House Special",
+      "description": "Unlock via Prideful Soul I. Drinking it adds Heaven or Hell in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 1,
+      "related": [
+        "/wiki/souls/prideful-soul-i",
+        "/cards/heaven-or-hell"
+      ]
+    },
+    {
+      "slug": "belphemead",
+      "name": "Belphemead",
+      "type": "House Special",
+      "description": "Unlock via Slothful Soul I. Drinking it adds Bell of Confusion in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 1,
+      "related": [
+        "/wiki/souls/slothful-soul-i",
+        "/cards/bell-of-confusion"
+      ]
+    },
+    {
+      "slug": "asmoretto",
+      "name": "Asmoretto",
+      "type": "House Special",
+      "description": "Unlock via Lustful Soul I. Drinking it adds Pukey Kiss in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 1,
+      "related": [
+        "/wiki/souls/lustful-soul-i",
+        "/cards/pukey-kiss"
+      ]
+    },
+    {
+      "slug": "satavodka",
+      "name": "Satavodka",
+      "type": "House Special",
+      "description": "Unlock via Wrathful Soul I. Drinking it adds Breakthrough in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 5,
+      "related": [
+        "/wiki/souls/wrathful-soul-i",
+        "/cards/breakthrough"
+      ]
+    },
+    {
+      "slug": "mammotreau",
+      "name": "Mammotreau",
+      "type": "House Special",
+      "description": "Unlock via Greedy Soul I. Drinking it adds Demon's Blessing in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 5,
+      "related": [
+        "/wiki/souls/greedy-soul-i",
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "leviavit",
+      "name": "Leviavit",
+      "type": "House Special",
+      "description": "Unlock via Envious Soul I. Drinking it adds Resetting Shot in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 5,
+      "related": [
+        "/wiki/souls/envious-soul-i",
+        "/cards/resetting-shot"
+      ]
+    },
+    {
+      "slug": "beelzebourbon",
+      "name": "Beelzebourbon",
+      "type": "House Special",
+      "description": "Unlock via Gluttonous Soul I. Drinking it adds Doping in the following draw phase.",
+      "verificationStatus": "official",
+      "abv": 5,
+      "related": [
+        "/wiki/souls/gluttonous-soul-i",
+        "/cards/doping"
+      ]
+    },
+    {
+      "slug": "astaquila",
+      "name": "Astaquila",
+      "type": "House Special",
+      "description": "Its strength depends on Femme’s intoxication after the Astaquila rule halves it.",
+      "verificationStatus": "official",
+      "related": [
+        "/wiki/deceptions/astaquila"
+      ]
+    }
+  ],
+  "souls": [
+    {
+      "slug": "prideful-soul-i",
+      "name": "Prideful Soul I",
+      "type": "Sin soul",
+      "description": "Adds Lucifabsinthe to the bottle pool. Drink it to draw Heaven or Hell during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe",
+        "/cards/heaven-or-hell"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "prideful-soul-ii",
+      "name": "Prideful Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Heaven or Hell.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe",
+        "/cards/heaven-or-hell"
+      ]
+    },
+    {
+      "slug": "prideful-soul-iii",
+      "name": "Prideful Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Heaven or Hell.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe",
+        "/cards/heaven-or-hell"
+      ]
+    },
+    {
+      "slug": "prideful-soul-iv",
+      "name": "Prideful Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Heaven or Hell.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe",
+        "/cards/heaven-or-hell"
+      ]
+    },
+    {
+      "slug": "prideful-soul-v",
+      "name": "Prideful Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Lucifabsinthe in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe",
+        "/cards/heaven-or-hell"
+      ]
+    },
+    {
+      "slug": "slothful-soul-i",
+      "name": "Slothful Soul I",
+      "type": "Sin soul",
+      "description": "Adds Belphemead to the bottle pool. Drink it to draw Bell of Confusion during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead",
+        "/cards/bell-of-confusion"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "slothful-soul-ii",
+      "name": "Slothful Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Bell of Confusion.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead",
+        "/cards/bell-of-confusion"
+      ]
+    },
+    {
+      "slug": "slothful-soul-iii",
+      "name": "Slothful Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Bell of Confusion.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead",
+        "/cards/bell-of-confusion"
+      ]
+    },
+    {
+      "slug": "slothful-soul-iv",
+      "name": "Slothful Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Bell of Confusion.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead",
+        "/cards/bell-of-confusion"
+      ]
+    },
+    {
+      "slug": "slothful-soul-v",
+      "name": "Slothful Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Belphemead in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead",
+        "/cards/bell-of-confusion"
+      ]
+    },
+    {
+      "slug": "lustful-soul-i",
+      "name": "Lustful Soul I",
+      "type": "Sin soul",
+      "description": "Adds Asmoretto to the bottle pool. Drink it to draw Pukey Kiss during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto",
+        "/cards/pukey-kiss"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "lustful-soul-ii",
+      "name": "Lustful Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Pukey Kiss.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto",
+        "/cards/pukey-kiss"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "lustful-soul-iii",
+      "name": "Lustful Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Pukey Kiss.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto",
+        "/cards/pukey-kiss"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "lustful-soul-iv",
+      "name": "Lustful Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Pukey Kiss.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto",
+        "/cards/pukey-kiss"
+      ]
+    },
+    {
+      "slug": "lustful-soul-v",
+      "name": "Lustful Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Asmoretto in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto",
+        "/cards/pukey-kiss"
+      ]
+    },
+    {
+      "slug": "wrathful-soul-i",
+      "name": "Wrathful Soul I",
+      "type": "Sin soul",
+      "description": "Adds Satavodka to the bottle pool. Drink it to draw Breakthrough during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka",
+        "/cards/breakthrough"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "wrathful-soul-ii",
+      "name": "Wrathful Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Breakthrough.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka",
+        "/cards/breakthrough"
+      ]
+    },
+    {
+      "slug": "wrathful-soul-iii",
+      "name": "Wrathful Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Breakthrough.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka",
+        "/cards/breakthrough"
+      ]
+    },
+    {
+      "slug": "wrathful-soul-iv",
+      "name": "Wrathful Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Breakthrough.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka",
+        "/cards/breakthrough"
+      ]
+    },
+    {
+      "slug": "wrathful-soul-v",
+      "name": "Wrathful Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Satavodka in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka",
+        "/cards/breakthrough"
+      ]
+    },
+    {
+      "slug": "greedy-soul-i",
+      "name": "Greedy Soul I",
+      "type": "Sin soul",
+      "description": "Adds Mammotreau to the bottle pool. Drink it to draw Demon's Blessing during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau",
+        "/cards/demons-blessing"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "greedy-soul-ii",
+      "name": "Greedy Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Demon's Blessing.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau",
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "greedy-soul-iii",
+      "name": "Greedy Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Demon's Blessing.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau",
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "greedy-soul-iv",
+      "name": "Greedy Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Demon's Blessing.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau",
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "greedy-soul-v",
+      "name": "Greedy Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Mammotreau in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau",
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "envious-soul-i",
+      "name": "Envious Soul I",
+      "type": "Sin soul",
+      "description": "Adds Leviavit to the bottle pool. Drink it to draw Resetting Shot during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit",
+        "/cards/resetting-shot"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "envious-soul-ii",
+      "name": "Envious Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Resetting Shot.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit",
+        "/cards/resetting-shot"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "envious-soul-iii",
+      "name": "Envious Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Resetting Shot.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit",
+        "/cards/resetting-shot"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "envious-soul-iv",
+      "name": "Envious Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Resetting Shot.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit",
+        "/cards/resetting-shot"
+      ]
+    },
+    {
+      "slug": "envious-soul-v",
+      "name": "Envious Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Leviavit in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit",
+        "/cards/resetting-shot"
+      ]
+    },
+    {
+      "slug": "gluttonous-soul-i",
+      "name": "Gluttonous Soul I",
+      "type": "Sin soul",
+      "description": "Adds Beelzebourbon to the bottle pool. Drink it to draw Doping during the next draw phase.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon",
+        "/cards/doping"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "gluttonous-soul-ii",
+      "name": "Gluttonous Soul II",
+      "type": "Sin soul",
+      "description": "Unlocks the level 2 effect for Doping.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon",
+        "/cards/doping"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "gluttonous-soul-iii",
+      "name": "Gluttonous Soul III",
+      "type": "Sin soul",
+      "description": "Unlocks the level 3 effect for Doping.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon",
+        "/cards/doping"
+      ],
+      "cost": 50
+    },
+    {
+      "slug": "gluttonous-soul-iv",
+      "name": "Gluttonous Soul IV",
+      "type": "Sin soul",
+      "description": "Unlocks the level MAX effect for Doping.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon",
+        "/cards/doping"
+      ]
+    },
+    {
+      "slug": "gluttonous-soul-v",
+      "name": "Gluttonous Soul V",
+      "type": "Sin soul",
+      "description": "Increases the chance of seeing Beelzebourbon in the following round.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon",
+        "/cards/doping"
+      ]
+    },
+    {
+      "slug": "cursed-soul-i",
+      "name": "Cursed Soul I",
+      "type": "Cursed soul",
+      "description": "Look in the restroom mirror after a loss. Adds 5 to your limit and one free Change per turn.",
+      "verificationStatus": "reported",
+      "cost": 10,
+      "related": [
+        "/endings/cocytus"
+      ]
+    },
+    {
+      "slug": "lost-soul-i",
+      "name": "Lost Soul I",
+      "type": "Lost soul",
+      "description": "Opens level 2 for Check, Double-Fist and Cool Off.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards/check",
+        "/cards/double-fist",
+        "/cards/cool-off"
+      ]
+    },
+    {
+      "slug": "cursed-soul-ii",
+      "name": "Cursed Soul II",
+      "type": "Cursed soul",
+      "description": "Look in the restroom mirror after a loss. Adds 8 to your limit and one free Change per turn.",
+      "verificationStatus": "reported",
+      "cost": 10,
+      "related": [
+        "/endings/cocytus"
+      ]
+    },
+    {
+      "slug": "lost-soul-ii",
+      "name": "Lost Soul II",
+      "type": "Lost soul",
+      "description": "Opens level 3 for Check, Double-Fist and Cool Off.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards/check",
+        "/cards/double-fist",
+        "/cards/cool-off"
+      ]
+    },
+    {
+      "slug": "cursed-soul-iii",
+      "name": "Cursed Soul III",
+      "type": "Cursed soul",
+      "description": "Look in the restroom mirror after a loss. Adds 12 to your limit and one free Change per turn.",
+      "verificationStatus": "reported",
+      "cost": 10,
+      "related": [
+        "/endings/cocytus"
+      ]
+    },
+    {
+      "slug": "lost-soul-iii",
+      "name": "Lost Soul III",
+      "type": "Lost soul",
+      "description": "Opens level MAX for Check, Double-Fist and Cool Off.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards/check",
+        "/cards/double-fist",
+        "/cards/cool-off"
+      ]
+    },
+    {
+      "slug": "benevolent-soul",
+      "name": "Benevolent Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "hopeful-soul",
+      "name": "Hopeful Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 2.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "faithful-soul",
+      "name": "Faithful Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 3.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "just-soul",
+      "name": "Just Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 4.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "prudent-soul",
+      "name": "Prudent Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 4.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "courageous-soul",
+      "name": "Courageous Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 5.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "disciplined-soul",
+      "name": "Disciplined Soul",
+      "type": "Virtue soul",
+      "description": "Adds five to the maximum intoxication. Reported from story Level 5.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "blessed-soul",
+      "name": "Blessed Soul",
+      "type": "Temporary soul",
+      "description": "For the following round, adds one card to the starting hand and lowers card thresholds by three.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "drunkards-soul",
+      "name": "Drunkard's Soul",
+      "type": "Temporary soul",
+      "description": "Adds six to the maximum intoxication for the following round.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "misers-soul",
+      "name": "Miser's Soul",
+      "type": "Temporary soul",
+      "description": "Doubles coins gained during the next round.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "intolerant-soul",
+      "name": "Intolerant Soul",
+      "type": "Temporary soul",
+      "description": "Grants one additional free Change per turn during the next round.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "silver-soul",
+      "name": "Silver Soul",
+      "type": "Key soul",
+      "description": "Check the wall mirror after three story Level 1 wins. Receive the Silver Key and increase hand capacity by one.",
+      "verificationStatus": "reported",
+      "cost": 0,
+      "related": [
+        "/wiki/items/silver-key"
+      ]
+    },
+    {
+      "slug": "golden-soul",
+      "name": "Golden Soul",
+      "type": "Key soul",
+      "description": "Check the wall mirror after three story Level 2 wins. Receive the Golden Key and increase hand capacity by one.",
+      "verificationStatus": "reported",
+      "cost": 0,
+      "related": [
+        "/wiki/items/golden-key"
+      ]
+    }
+  ],
+  "deceptions": [
+    {
+      "slug": "double",
+      "name": "Double",
+      "type": "ABV",
+      "description": "Doubles every drink's ABV and all coin gains and costs. Progress toward Femme's next Deception also counts double.",
+      "verificationStatus": "reported",
+      "cost": 100,
+      "condition": "Story Level 1–2",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "triple",
+      "name": "Triple",
+      "type": "ABV",
+      "description": "Triples every drink's ABV and all coin gains and costs. Femme rolls a new Deception on the next turn.",
+      "verificationStatus": "reported",
+      "cost": 100,
+      "condition": "Levels 3–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "water-chaser",
+      "name": "Water Chaser",
+      "type": "Bottle pool",
+      "description": "Adds Water with a default ABV of -3 to the bottle pool.",
+      "verificationStatus": "reported",
+      "cost": 50,
+      "condition": "Story Level 1–2",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "hellspirytus",
+      "name": "Hellspirytus",
+      "type": "Bottle pool",
+      "description": "Adds Hellspirytus with a default ABV of 9 to the bottle pool.",
+      "verificationStatus": "reported",
+      "cost": 100,
+      "condition": "Story Level 1",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "inferno-seven",
+      "name": "Inferno Seven",
+      "type": "Bottle pool",
+      "description": "Doubles the chance of seeing House Special drinks in the bottle selection.",
+      "verificationStatus": "official",
+      "condition": "Listed for Levels 1–4 and 99 Showdowns. Exact trigger unconfirmed."
+    },
+    {
+      "slug": "astaquila",
+      "name": "Astaquila",
+      "type": "Bottle pool",
+      "description": "Halves Femme’s intoxication and adds a bottle whose ABV equals her reduced total.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Listed for Levels 3–4 and 99 Showdowns. In Level 3, look for it after getting the Goddess Fragment. Reports also point to Femme being around half her limit. The exact cutoff and which modes apply it are unconfirmed.",
+      "related": ["/guides/goddess-fragment", "/wiki/drinks#astaquila"],
+      "costStatus": "reported"
+    },
+    {
+      "slug": "chaos-trick",
+      "name": "Chaos Trick",
+      "type": "Hand",
+      "description": "Replaces eligible cards in your hand with random cards. Demon’s Liver and Bad Buzz are excluded.",
+      "verificationStatus": "reported",
+      "cost": 100,
+      "condition": "Listed for Levels 1–4 and 99 Showdowns. Player guides report that two House Specials must be unlocked first.",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "sudden-death",
+      "name": "Sudden Death",
+      "type": "Bottle pool",
+      "description": "Limits bottles to drinks worth at least five ABV.",
+      "verificationStatus": "reported",
+      "cost": 100,
+      "condition": "Levels 2–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "brain-fog",
+      "name": "Brain Fog",
+      "type": "Card threshold",
+      "description": "Adds 20 to the intoxication requirement for Drunken Deception cards.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Levels 2–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "armageddon",
+      "name": "Armageddon",
+      "type": "Bottle pool",
+      "description": "Limits the bottle pool to Water (-3 ABV) and Hellspirytus (9 ABV).",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Levels 3–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "limit",
+      "name": "Limit",
+      "type": "Hand",
+      "description": "Permits only one randomly chosen card type for the current turn.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Levels 3–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "demons-decree",
+      "name": "Demon's Decree",
+      "type": "Intoxication",
+      "description": "Femme’s own drink subtracts its ABV from her meter.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Levels 3–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "last-call",
+      "name": "Last Call",
+      "type": "Victory",
+      "description": "Only Overkill defeats Femme. If she reaches the cap without Overkill, her meter resets to six below it.",
+      "verificationStatus": "reported",
+      "cost": 300,
+      "condition": "Levels 3–4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "hangover",
+      "name": "Hangover",
+      "type": "Hand",
+      "description": "Turns a random hand card into Bad Buzz.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Level 4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "blind-shuffle",
+      "name": "Blind Shuffle",
+      "type": "Hand",
+      "description": "Turns playable Drunken Deception cards face down and shuffles them.",
+      "verificationStatus": "official",
+      "condition": "Listed for Level 4 and 99 Showdowns. Exact trigger unconfirmed."
+    },
+    {
+      "slug": "femmes-blessing",
+      "name": "Femme's Blessing",
+      "type": "Intoxication",
+      "description": "If your drink is no stronger than Femme’s, your maximum drops by ten.",
+      "verificationStatus": "reported",
+      "cost": 300,
+      "condition": "Level 4 and 99 Showdowns",
+      "costStatus": "reported"
+    },
+    {
+      "slug": "trick-tax",
+      "name": "Trick Tax",
+      "type": "Hand",
+      "description": "Adds a coin cost to using cards.",
+      "verificationStatus": "reported",
+      "cost": 200,
+      "condition": "Levels 2–4 and 99 Showdowns",
+      "costStatus": "reported"
+    }
+  ],
+  "items": [
+    {
+      "slug": "goddess-fragment",
+      "name": "Goddess Fragment",
+      "type": "Third key",
+      "description": "Enables the Level 4 branch. See the fragment walkthrough for the reported route.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "silver-key",
+      "name": "Silver Key",
+      "type": "Story key",
+      "description": "Look for the special soul in the wall mirror after three wins in story Level 1. The key is reported as the first of the original pair.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "golden-key",
+      "name": "Golden Key",
+      "type": "Story key",
+      "description": "Check the story mirror again after three wins in story Level 2. Both original keys are needed for the exit branch.",
+      "verificationStatus": "reported"
+    },
+    {
+      "slug": "black-bunny",
+      "name": "Black Bunny",
+      "type": "Exploration",
+      "description": "Find the hidden bunny in the bar to receive coins and a note with clues to the story.",
+      "verificationStatus": "official"
+    }
+  ],
+  "progression": [
+    {
+      "slug": "personal-level-3",
+      "name": "Personal Level 3",
+      "type": "Lives",
+      "description": "Maximum lives reaches one.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "personal-level-6",
+      "name": "Personal Level 6",
+      "type": "Lives and cards",
+      "description": "Maximum lives reaches two. Start with one card.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "personal-level-10",
+      "name": "Personal Level 10",
+      "type": "Lives",
+      "description": "Maximum lives reaches three.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "personal-level-15",
+      "name": "Personal Level 15",
+      "type": "Cards",
+      "description": "Start with two cards.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "game-over",
+      "name": "Game Over",
+      "type": "Persistence",
+      "description": "Your personal level and coins carry over.",
+      "verificationStatus": "official"
+    }
+  ],
+  "coins": [
+    {
+      "slug": "earning-coins",
+      "name": "Earning coins",
+      "type": "Income",
+      "description": "Receive coins from rounds, surplus cards, and match outcomes. Overkill improves the win bonus.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "changing-drinks",
+      "name": "Changing drinks",
+      "type": "Spending",
+      "description": "The first Change in a turn is free. Extra Changes have base costs of 20, 30 and 40 coins at story Levels 2, 3 and 4 respectively, or 50 coins in 99 Showdowns. Free Changes from souls and effects such as Double or Triple can change what you pay.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "changing-deceptions",
+      "name": "Changing Deceptions",
+      "type": "Spending",
+      "description": "Spend coins to replace a Deception you would rather avoid.",
+      "verificationStatus": "official"
+    },
+    {
+      "slug": "buying-souls",
+      "name": "Buying souls",
+      "type": "Spending",
+      "description": "Spend coins on souls encountered while exploring.",
+      "verificationStatus": "official"
+    }
+  ],
+  "showdowns": [
+    {
+      "slug": "99-showdowns-in-hell",
+      "name": "99 Showdowns in Hell",
+      "type": "Postgame",
+      "description": "Choose Keep Toasting after the third Level 4 win to reach Paradise Lost. You can then open this mode from the title screen. Finish round 99 to reach A Toast to Hell.",
+      "verificationStatus": "reported"
+    }
+  ],
+  "achievements": [
+    {
+      "slug": "trophy-01",
+      "name": "First Toast",
+      "type": "Visible",
+      "description": "Make the opening toast with Femme.",
+      "verificationStatus": "reported",
+      "related": [
+        "/game-info/gameplay"
+      ]
+    },
+    {
+      "slug": "trophy-02",
+      "name": "Pukey",
+      "type": "Visible",
+      "description": "Win a showdown by pushing Femme to her limit.",
+      "verificationStatus": "reported",
+      "related": [
+        "/game-info/gameplay"
+      ]
+    },
+    {
+      "slug": "trophy-03",
+      "name": "Drunken Deception",
+      "type": "Visible",
+      "description": "Activate a Drunken Deception card.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards"
+      ]
+    },
+    {
+      "slug": "trophy-04",
+      "name": "Water",
+      "type": "Visible",
+      "description": "Select a glass containing Water and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/water"
+      ]
+    },
+    {
+      "slug": "trophy-05",
+      "name": "Perdition",
+      "type": "Hidden",
+      "description": "Reach the Perdition ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/perdition"
+      ]
+    },
+    {
+      "slug": "trophy-06",
+      "name": "Lussuria",
+      "type": "Hidden",
+      "description": "Reach the Lussuria ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/lussuria"
+      ]
+    },
+    {
+      "slug": "trophy-07",
+      "name": "Riveder Le Stelle",
+      "type": "Hidden",
+      "description": "Reach the Riveder Le Stelle ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/riveder-le-stelle"
+      ]
+    },
+    {
+      "slug": "trophy-08",
+      "name": "I'm In",
+      "type": "Hidden",
+      "description": "Reach the Cocytus ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/cocytus"
+      ]
+    },
+    {
+      "slug": "trophy-09",
+      "name": "Darling Died",
+      "type": "Hidden",
+      "description": "Reach the Darling Died ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/darling-died"
+      ]
+    },
+    {
+      "slug": "trophy-10",
+      "name": "Self-Pollution",
+      "type": "Hidden",
+      "description": "Reach the Self Pollution ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/self-pollution"
+      ]
+    },
+    {
+      "slug": "trophy-11",
+      "name": "Pandora's Box",
+      "type": "Hidden",
+      "description": "Reach the Pandoras Box ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/pandoras-box"
+      ]
+    },
+    {
+      "slug": "trophy-12",
+      "name": "Behold, Hell Is Within You",
+      "type": "Hidden",
+      "description": "Reach the Behold Hell Is Within You ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/behold-hell-is-within-you"
+      ]
+    },
+    {
+      "slug": "trophy-13",
+      "name": "Goddess Regained",
+      "type": "Hidden",
+      "description": "Reach the Goddess Regained ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/goddess-regained"
+      ]
+    },
+    {
+      "slug": "trophy-14",
+      "name": "Paradise Lost",
+      "type": "Hidden",
+      "description": "Reach the Paradise Lost ending.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings/paradise-lost"
+      ]
+    },
+    {
+      "slug": "trophy-15",
+      "name": "Lucifabsinthe",
+      "type": "Visible",
+      "description": "Select a glass containing Lucifabsinthe and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/lucifabsinthe"
+      ]
+    },
+    {
+      "slug": "trophy-16",
+      "name": "Mammotreau",
+      "type": "Visible",
+      "description": "Select a glass containing Mammotreau and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/mammotreau"
+      ]
+    },
+    {
+      "slug": "trophy-17",
+      "name": "Asmoretto",
+      "type": "Visible",
+      "description": "Select a glass containing Asmoretto and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/asmoretto"
+      ]
+    },
+    {
+      "slug": "trophy-18",
+      "name": "Leviavit",
+      "type": "Visible",
+      "description": "Select a glass containing Leviavit and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/leviavit"
+      ]
+    },
+    {
+      "slug": "trophy-19",
+      "name": "Beelzebourbon",
+      "type": "Visible",
+      "description": "Select a glass containing Beelzebourbon and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/beelzebourbon"
+      ]
+    },
+    {
+      "slug": "trophy-20",
+      "name": "Satavodka",
+      "type": "Visible",
+      "description": "Select a glass containing Satavodka and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/satavodka"
+      ]
+    },
+    {
+      "slug": "trophy-21",
+      "name": "Belphemead",
+      "type": "Visible",
+      "description": "Select a glass containing Belphemead and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/belphemead"
+      ]
+    },
+    {
+      "slug": "trophy-22",
+      "name": "Hellspirytus",
+      "type": "Visible",
+      "description": "Select a glass containing Hellspirytus and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/hellspirytus"
+      ]
+    },
+    {
+      "slug": "trophy-23",
+      "name": "Astaquila",
+      "type": "Visible",
+      "description": "Select a glass containing Astaquila and drink it during a showdown.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/drinks/astaquila"
+      ]
+    },
+    {
+      "slug": "trophy-24",
+      "name": "Engagement Shot",
+      "type": "Visible",
+      "description": "After Paradise Lost, start 99 Showdowns in Hell and enter the postgame level.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/progression#showdowns"
+      ]
+    },
+    {
+      "slug": "trophy-25",
+      "name": "Bad Buzz",
+      "type": "Visible",
+      "description": "Hold a Bad Buzz card after Hangover changes a card in your hand.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/deceptions/hangover"
+      ]
+    },
+    {
+      "slug": "trophy-26",
+      "name": "Pukey Kiss",
+      "type": "Visible",
+      "description": "Activate the Pukey Kiss card in a match.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards/pukey-kiss"
+      ]
+    },
+    {
+      "slug": "trophy-27",
+      "name": "One-Night Stand",
+      "type": "Visible",
+      "description": "Win by Overkill from story Level 3 onward, then enter Femme’s room during exploration.",
+      "verificationStatus": "reported",
+      "related": [
+        "/guides/goddess-fragment"
+      ]
+    },
+    {
+      "slug": "trophy-28",
+      "name": "99",
+      "type": "Visible",
+      "description": "Raise the ABV of a glass to 99. Higher levels of Demon’s Blessing help.",
+      "verificationStatus": "reported",
+      "related": [
+        "/cards/demons-blessing"
+      ]
+    },
+    {
+      "slug": "trophy-29",
+      "name": "Silver Key",
+      "type": "Hidden",
+      "description": "Claim the Silver Soul at the wall mirror after three wins in story Level 1.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/items/silver-key"
+      ]
+    },
+    {
+      "slug": "trophy-30",
+      "name": "Golden Key",
+      "type": "Hidden",
+      "description": "Claim the Golden Soul at the wall mirror after three wins in story Level 2.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/items/golden-key"
+      ]
+    },
+    {
+      "slug": "trophy-31",
+      "name": "Goddess Fragment",
+      "type": "Hidden",
+      "description": "Use Pukey Kiss and win that duel, then pick up the fragment during exploration.",
+      "verificationStatus": "reported",
+      "related": [
+        "/guides/goddess-fragment"
+      ]
+    },
+    {
+      "slug": "trophy-32",
+      "name": "Bunny",
+      "type": "Hidden",
+      "description": "Find and interact with the black bunny during bar exploration.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/items/black-bunny"
+      ]
+    },
+    {
+      "slug": "trophy-33",
+      "name": "Cocytus",
+      "type": "Visible",
+      "description": "Lose a showdown with a candle remaining and wake up in the restroom.",
+      "verificationStatus": "reported",
+      "related": [
+        "/game-info/gameplay#restroom-after-a-loss"
+      ]
+    },
+    {
+      "slug": "trophy-34",
+      "name": "Delirium",
+      "type": "Visible",
+      "description": "Enter story Level 4 with the Goddess Fragment and accept the pain of reality.",
+      "verificationStatus": "reported",
+      "related": [
+        "/endings#goddess-regained"
+      ]
+    },
+    {
+      "slug": "trophy-35",
+      "name": "Flat Broke",
+      "type": "Visible",
+      "description": "Let your coin balance fall to zero.",
+      "verificationStatus": "reported",
+      "related": [
+        "/wiki/coins"
+      ]
+    }
+  ]
+}

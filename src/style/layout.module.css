@@ -1,0 +1,65 @@
+.header{position:relative;z-index:5;background:linear-gradient(90deg,#211326,#180d1c 52%,#241324);border-bottom:1px solid #54344c}
+.headerInner,.footerTop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.headerInner{min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.14}
+.brand img{width:38px;height:38px;object-fit:contain;flex:none}
+.brand strong{display:block;font-family:var(--display);font-size:clamp(1rem,1.65vw,1.35rem);letter-spacing:-.055em}
+.brand small{display:block;font-size:.73rem;margin-top:2px;color:var(--muted)}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.6vw,10px)}
+.navGroup{position:relative;display:flex;align-items:stretch;border:1px solid transparent;border-radius:6px;font-size:.84rem;font-weight:650;white-space:nowrap}
+.navGroup>a{display:flex;align-items:center;gap:6px;padding:5px 7px}
+.navGroup:has(details)>a{padding-right:1px}
+.navGroup:hover,.navGroup:focus-within{border-color:#835274}
+.navGroup[data-active=true]{border-color:#d961a1;background:linear-gradient(#a43e76,#721949);box-shadow:inset 0 0 10px #df75b153}
+.navGroup details summary{list-style:none;display:grid;place-items:center;padding:0 4px;height:100%}
+.navGroup details summary::-webkit-details-marker{display:none}
+.navGroup ul{position:absolute;top:calc(100% + 5px);left:0;margin:0;padding:4px;list-style:none;min-width:155px;border:1px solid var(--border);border-radius:8px;background:#25172b;box-shadow:0 8px 24px #0d050c80}
+.navGroup li a{display:block;padding:7px 11px;border-radius:5px}
+.navGroup li a:hover,.navGroup li a[aria-current]{background:#522545}
+.actions{display:flex;gap:6px}
+.actions button,.dialogTitle button{display:grid;place-items:center;border:1px solid transparent;padding:5px;background:#321b32;border-radius:9px;color:var(--accent)}
+.actions button:hover,.dialogTitle button:hover{border-color:var(--accent)}
+.actions .mobileButton{display:none}
+.dialog{width:min(94vw,570px);max-height:min(80vh,700px);padding:18px;border:1px solid var(--border);border-radius:13px;background:#25172b;color:var(--text)}
+.dialog::backdrop{background:#100812c9}
+.dialogTitle{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dialogTitle h2{margin:0 0 8px}
+.dialog input{width:100%;margin-top:6px}
+.dialog p,.dialog small{color:var(--muted)}
+.dialog ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.dialog li a{display:block;padding:8px 10px;border:1px solid var(--border);border-radius:6px}
+.dialog li a:hover{background:#522545}
+.dialog small{display:block}
+.footer{border-top:1px solid #4d304e;background:linear-gradient(90deg,#1f1227,#1a101f)}
+.footerTop{padding-block:15px;flex-wrap:wrap}
+.footer nav,.socials{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,1.5vw,23px);font-size:.8rem}
+.footer a:hover{color:var(--accent)}
+.socials{color:var(--accent)}
+.footerLegal{display:grid;gap:10px;padding-block:12px 16px;border-top:1px solid #3e2842;color:var(--muted);font-size:.78rem}
+.footerLegal strong{color:var(--text)}
+.footerLegal p{margin:0}
+.footerLegal p+p{margin-top:3px}
+@media(max-width:1024px){
+.headerInner{min-height:54px}
+.actions .mobileButton{display:grid}
+.nav{display:none;position:absolute;inset:100% 0 auto;padding:12px 24px;max-height:calc(100dvh - 55px);overflow:auto;background:#231329;border-bottom:1px solid var(--border)}
+.nav[data-open=true]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.navGroup>a{flex:1}
+.navGroup ul{position:static;box-shadow:none;min-width:0}
+.navGroup{display:flex;flex-wrap:wrap}
+.navGroup details[open]{width:100%}
+.navGroup details[open] summary{height:auto;justify-content:end}
+.actions button{min-width:44px;min-height:44px}
+.navGroup>a,.navGroup details summary{min-height:42px}
+.navGroup details summary{min-width:35px}
+.navGroup li a{padding-block:9px;white-space:normal}
+}
+@media(max-width:768px){
+.brand{min-width:0;white-space:normal}
+.brand strong{font-size:clamp(.94rem,4vw,1.15rem)}
+.brand img{width:clamp(29px,9vw,38px);height:auto}
+.headerInner{gap:8px}
+.nav{padding-inline:15px}
+.footerLegal nav a{display:inline-flex;align-items:center;min-height:34px}
+}
+
