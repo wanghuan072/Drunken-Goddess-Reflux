@@ -1,12 +1,16 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = ".next/server/app";
 const ledger = "src/seo/page-revisions.json";
 const today = new Date().toISOString().slice(0, 10);
 const seed = process.argv.includes("--seed");
-const check = process.argv.includes("--check");
+const rebuild = process.argv.includes("--rebuild");
+// A fresh Vercel checkout cannot carry a generated ledger into the next build.
+const check = process.argv.includes("--check") || (rebuild && process.env.VERCEL === "1");
 const previous = JSON.parse(readFileSync(ledger, "utf8"));
 const assetHashes = new Map();
 
@@ -52,12 +56,17 @@ for (const file of paths) {
 const removed = Object.keys(previous).filter(path=>!(path in next));
 if (check && (changed.length || removed.length)) {
   console.error("Page revision ledger needs an update:", [...changed, ...removed].join(", "));
+  console.error("Run npm run seo:update locally and commit the updated ledger with the page changes.");
   process.exitCode = 1;
 } else if (changed.length || removed.length) {
   if (seed && Object.keys(previous).length) throw new Error("Seeding requires an empty revision ledger");
   writeFileSync(ledger+".tmp", JSON.stringify(next,null,2)+"\n");
   renameSync(ledger+".tmp", ledger);
   console.log(`${seed?"Recorded":"Updated"} ${changed.length} page revisions, removed ${removed.length}.`);
+  if (rebuild) {
+    const nextBuild = fileURLToPath(new URL("../node_modules/next/dist/bin/next", import.meta.url));
+    execFileSync(process.execPath, [nextBuild, "build"], { stdio: "inherit" });
+  }
 } else {
   console.log("Page content is unchanged. No dates were refreshed.");
 }

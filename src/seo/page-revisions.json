@@ -1,91 +1,91 @@
 {
   "/cards": {
-    "hash": "c26e77d9f1e34a58411b82e1a5241be85b87aee92fc51f47bdb1ae063c357742",
-    "date": "2026-12-11"
+    "hash": "b4bf16639ec9f6a6b9f0540dd3537e506a7c113f9332f98e246dbd0de6984343",
+    "date": "2026-12-12"
   },
   "/cards/bad-buzz": {
-    "hash": "4ffc64161681e54f3eb2b7e897d8d86e7b2fa67d39d9f2ae059c6c25f01b8e66",
-    "date": "2026-12-11"
+    "hash": "442f12abc826fb8c1c33459797f41509edce581493aab808eb41396dc83060e5",
+    "date": "2026-12-12"
   },
   "/cards/bell-of-confusion": {
-    "hash": "db987de6b6bbde7eaa7b5f53b05ebf2efc28c67e2772d54054abb28cfa3a56db",
-    "date": "2026-12-11"
+    "hash": "b8d8f46bb1bdf96dfa3d727df1387d67e45f59662bdcf0f3745cd8414e826a67",
+    "date": "2026-12-12"
   },
   "/cards/breakthrough": {
-    "hash": "0e57589265274c1b9fa6362c2fa60e97ed664922bf107f23b66423dbbb15e500",
-    "date": "2026-12-11"
+    "hash": "a5b5d8fb2be45f9b08b6a1a5788bc5565a43f8fa62388252e9c669c5b424f532",
+    "date": "2026-12-12"
   },
   "/cards/check": {
-    "hash": "faf7f52bc1f6dd55b879e58b9dee2c9dfe7139aff42384c5a1df43076b20d30e",
-    "date": "2026-12-11"
+    "hash": "8d148091e987c40817c5380487058834016b19186a017d6eb21a8d7f9dcc02a5",
+    "date": "2026-12-12"
   },
   "/cards/cool-off": {
-    "hash": "e5ca878d0c01caa48faede5154d923e76ce1509698911bfecc0a41fd75b7a01b",
-    "date": "2026-12-11"
+    "hash": "6b370b9ae517f06bff60c677d24c8d7c953dda3652aabc526cea0aee73790c77",
+    "date": "2026-12-12"
   },
   "/cards/demons-blessing": {
-    "hash": "fe15815fe6b0febafa7b0cb7f10708d30a1530b76d70443a31757ccf83feeb75",
-    "date": "2026-12-11"
+    "hash": "02ed03d58935da826f8c1f67245b2ce032f889dfb7b332470f164b13c4c4915d",
+    "date": "2026-12-12"
   },
   "/cards/demons-liver": {
-    "hash": "4c5a3857a3680ee8f97d2ba3248775ed6c6607a78cb19a0c30a55c70c09e7833",
-    "date": "2026-12-11"
+    "hash": "1178d5a6e645f2426c39e0b20adfd9c4c98922096289984f304e963f30d71891",
+    "date": "2026-12-12"
   },
   "/cards/doping": {
-    "hash": "d7130ac8ffe9849b33f1b1cd4fe3bef549e4f83891321013d2a67e3ba15688c2",
-    "date": "2026-12-11"
+    "hash": "1594161f25056497c1da5132ce828c85b962b0394f785209516af8bc5e2974f0",
+    "date": "2026-12-12"
   },
   "/cards/double-fist": {
-    "hash": "9c98bcb138a7ce8cdd74fe4c30b4e128a54b1c086131beb5b34ffdcd45f49ff8",
-    "date": "2026-12-11"
+    "hash": "eae43c44d17f9807611c0ec67371e3dec0e23b2197f6391543b665ff2d9496de",
+    "date": "2026-12-12"
   },
   "/cards/heaven-or-hell": {
-    "hash": "c74a8280e83500c35b11462657835f2af8e0bfe79f986eb8df5b714168d0ffaf",
-    "date": "2026-12-11"
+    "hash": "abdcc5ee9e9f42d0060f271c83a8de9f1431250ef4b980b5bea843752c25cfbf",
+    "date": "2026-12-12"
   },
   "/cards/pukey-kiss": {
-    "hash": "da7a9138be5d259c994c85e5c290a1978b3c62a267b6d95b5f49acba66aa741f",
-    "date": "2026-12-11"
+    "hash": "cdb95b7d1e8f71d5dc7027d3f6c85864b775961b42a104e13f39af146b9f7c2f",
+    "date": "2026-12-12"
   },
   "/cards/resetting-shot": {
-    "hash": "2b722b7edb456756d42cea5abf1034ab7d8fa85c41de42d44680d5334b506f2a",
-    "date": "2026-12-11"
+    "hash": "74e76860bb5c68b9ba424951dc6f311f7fc10329cf29fa9e7dd06f63a8998a60",
+    "date": "2026-12-12"
   },
   "/endings": {
-    "hash": "cf702b234667677623cfb5bef87964e9881d09529c03549e9433c55fb867b11c",
-    "date": "2026-12-11"
+    "hash": "c0f8e2fc9d90ac9c845b9be25642f564c0a689a246a4001168202def8b3a4c09",
+    "date": "2026-12-12"
   },
   "/femme-soule": {
-    "hash": "4abf9973bb263248420b738d65bdfb3774278a87154050bdeacbc2881cdb7796",
-    "date": "2026-12-11"
+    "hash": "42a7e3b00ba0c21f0f1cf82d8838e1a106d716f68a8b7f34c5f3d6fb2ce7ed1e",
+    "date": "2026-12-12"
   },
   "/game-info": {
-    "hash": "83b821c461c144c7106a1c7132b8b1783d4e5be8d10b42a3a30360851a26dab5",
-    "date": "2026-12-11"
+    "hash": "8a60add77c99ef7f4f961773845b16ea7100401ff3829d80cfffc47bc734ddee",
+    "date": "2026-12-12"
   },
   "/game-info/gameplay": {
-    "hash": "9e416873a573635e231ea0958dbdabc274dcf37dd0b52fc06b5394d0e3c78ce8",
-    "date": "2026-12-11"
+    "hash": "a1441dd6990b2371398f03f91cc603f326c25664cf517a1111c97dfd4fc5568c",
+    "date": "2026-12-12"
   },
   "/game-info/price": {
-    "hash": "a9eaecc55776aab3f8cf44023c9eb53e7a493b479d2b2da4ba8c969f29124bfb",
-    "date": "2026-12-11"
+    "hash": "84c44dc59417012b0d79184ae735ed4c4b57d42a7b134f1fa2b39ecb2aa8ce9e",
+    "date": "2026-12-12"
   },
   "/guides": {
-    "hash": "91e44e794b008e4b432f98caa673e0fd173d7e0cdfb10269bce9d9465a9f45d8",
-    "date": "2026-12-11"
+    "hash": "a46ee61d48127fd4d4bb00698f6031d632e45d662e372c4e6704713d917590bb",
+    "date": "2026-12-12"
   },
   "/guides/best-cards": {
-    "hash": "b1d58dfcfbab4bb5e7fd20dc4db0e620727b4f6f8a43f1170b65718c6392b591",
-    "date": "2026-12-11"
+    "hash": "79a67bb8004eeb75a761d5b65aa53b8ab474150e48d38dab1d9530730ef3fd27",
+    "date": "2026-12-12"
   },
   "/guides/goddess-fragment": {
-    "hash": "81b98e9a04a4ac99cfe2e5ae46c4947fc3e5c2c7b16ce910f91babe1acb63914",
-    "date": "2026-12-11"
+    "hash": "11e125d8c9827b660c199834429bfe37512214bb27ac37f3cef6d3c58dc995c4",
+    "date": "2026-12-12"
   },
   "/": {
-    "hash": "91f3ab3951280ccc25b50fb075c302f34c0882ffeb5fce603293728b0357cc13",
-    "date": "2026-12-11"
+    "hash": "eb26c8768b27ae5995a384e5ce400cfea4f879bd216f955548ce193bd1548b96",
+    "date": "2026-12-12"
   },
   "/legal/about-us": {
     "hash": "e122c025d989a90c3f198c50475e722ffd2498a7bf543d47f67e3d16f6b67a07",
@@ -108,39 +108,39 @@
     "date": "2026-12-11"
   },
   "/media": {
-    "hash": "3cb9f7105d46721c93b65b380f8c0b64058290877da55d05345177c3a3725e3a",
-    "date": "2026-12-11"
+    "hash": "a805d9574df327851e222fd1aa5cee09c98bd189f9961e95fdfb46e426bad115",
+    "date": "2026-12-12"
   },
   "/media/memes": {
-    "hash": "07aad798de533a7434635c37cd63966e69dd83732a630abea6091a19bebd9b21",
-    "date": "2026-12-11"
+    "hash": "2057ac3d6091a955b5b85320ff95889a119461462bac8c54fd657aefef77189f",
+    "date": "2026-12-12"
   },
   "/media/song": {
-    "hash": "2e812f6137774ea98e323f751172adfff081c44e6d97b3fa7c9019c20a17f011",
-    "date": "2026-12-11"
+    "hash": "01dbac6697b4e894d0c3c71cf103ad4aca26f1e274e6d846a0e921e7dfb35ef7",
+    "date": "2026-12-12"
   },
   "/wiki": {
-    "hash": "e62d8a66c3df75865c4f4221b4a9bcb255792cdf88bfecb7f7be348ff5eb34d0",
-    "date": "2026-12-11"
+    "hash": "235e70a2fb62e6d3d4c6a0159f8b8f8c3793815e2621df2cb1c6f02f500dd999",
+    "date": "2026-12-12"
   },
   "/wiki/achievements": {
-    "hash": "0078f8e735553d9784a85b14654cbf9c1a98586fc3751f881792f87156893244",
-    "date": "2026-12-11"
+    "hash": "a872c3bae00becf52795d6f3cd161a0100a563aa64521e346ea03a5f4dc1e6c8",
+    "date": "2026-12-12"
   },
   "/wiki/deceptions": {
-    "hash": "069787b455637babca902fe2afa0f81628ae9753d785f35a2386c3302f3616f6",
-    "date": "2026-12-11"
+    "hash": "8b22cc0d294ab083267de2e1282f823943b11ad6224ce6622e7e72a680544258",
+    "date": "2026-12-12"
   },
   "/wiki/drinks": {
-    "hash": "c59f9c01ca87a13c49bb2b98bf48770536489891e7a30a53b96bc33d353b741d",
-    "date": "2026-12-11"
+    "hash": "9c24cb07de8da8c0ebed865e79b051740dc1d7b9c0326d3a51b28e1b318ee9c7",
+    "date": "2026-12-12"
   },
   "/wiki/progression": {
-    "hash": "22512a53de26a3c87781c04016d8a31a754bd8092712c0c217824dc78ad2cd58",
-    "date": "2026-12-11"
+    "hash": "23b62561198466cc9a74acdf23787339f334c15095e14f3a5db4e515f8274cea",
+    "date": "2026-12-12"
   },
   "/wiki/souls": {
-    "hash": "001d20cc5539e964b3115ff746d30d6f2f9edb71cd586d4efb4a262dc770ede3",
-    "date": "2026-12-11"
+    "hash": "e68209ff10578cc87752566e943035cf884036f4b2bcc46c38111f85867a6b2c",
+    "date": "2026-12-12"
   }
 }

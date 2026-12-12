@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/update-page-revisions.mjs --rebuild",
     "start": "next start",
     "lint": "eslint",
     "audit:release": "node scripts/audit-build.mjs --release && node scripts/update-page-revisions.mjs --check",
-    "seo:update": "npm run build && node scripts/update-page-revisions.mjs && npm run build",
+    "seo:update": "npm run build",
     "test": "node --test src/lib/game-engine/*.test.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
