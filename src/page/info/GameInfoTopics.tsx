@@ -64,10 +64,11 @@ export function PricePage() {
 }
 
 export function GameplayPage() {
-  return <PageFrame title="How to Play Drunken Goddess Reflux" description="Here’s how to play Drunken Goddess Reflux: check the bottles, Lock In or Change, play your setup cards, then pick your glass. You win if Femme reaches her limit and you stay below yours." trail={[["Game Info","/game-info"],["Gameplay","/game-info/gameplay"]]}>
+  return <PageFrame title="Drunken Goddess Reflux Gameplay: How a Round Works" description="Drunken Goddess Reflux gameplay starts with three bottles and two intoxication meters. Check the lineup, play setup cards after Lock In, and stay below your cap as you push Femme to hers." trail={[["Game Info","/game-info"],["Gameplay","/game-info/gameplay"]]}>
     <SectionNav entries={[["Turn order","#turn-order"],["Win, draw & Overkill","#beat-femme"],["Cards & Deceptions","#rules"],["Exploration","#exploration"]]}/>
-    <Panel title="How to play Drunken Goddess Reflux at the table"><div className={content.feature}><GameplayShot shot="challenge-bonus"/>
-      <div><p>You see the three drinks before they’re shuffled. That’s when you decide whether you can live with the set. Once you hit <strong>Lock In</strong>, the glass positions are hidden.</p><p>You normally pick one glass and <a href="/femme-soule">Femme Soule</a> takes one of the other two. You each have a separate limit. A safe glass for her can still make you lose.</p></div>
+    <Panel title="Drunken Goddess Reflux gameplay at the table"><div className={content.feature}><GameplayShot shot="challenge-bonus"/>
+      <div><p>You see the three drinks before they’re shuffled. That’s when you decide whether you can live with the set. Once you hit <strong>Lock In</strong>, the glass positions are hidden.</p><p>You normally pick one glass and <a href="/femme-soule">Femme Soule</a> takes one of the other two. You each have a separate limit. A safe glass for her can still make you lose.</p>
+      <p>The Steam release is single-player. The two seats belong to you and Femme, your in-game opponent. There is no separate two-human or multiplayer ruleset, so every pick here is calculated for one human player and one opponent.</p></div>
     </div></Panel>
     <TurnRules/>
     <Panel title="Win, draw and Overkill" id="beat-femme">
@@ -78,9 +79,17 @@ export function GameplayPage() {
         <article><h3>Overkill</h3><p>Femme finishes at least ten above her limit while you survive. Some story routes require this finish.</p></article>
       </div>
       <p>For example, Femme at 29/36 needs 7 to lose or 17 for Overkill. If your own meter is 12/16, a 4 already reaches your cap. <a href="/guides/best-cards#overkill">See worked Overkill strategies</a>.</p>
+      <h3>Calculate the drink gap and card threshold separately</h3>
+      <p>Subtract current intoxication from your limit to find the gap. A drink is safe on your side only if its adjusted gain is strictly less than that gap. A card’s requirement instead compares with your current total. At 13/20, a requirement of 13 is met, but a drink worth 7 reaches the cap. Recheck both numbers after Cool Off changes them.</p>
       <h3>How to choose a glass when the obvious finish can fail</h3>
       <p>At 12/16 with a set of 1, 5 and 9, taking the 1 puts you at 13/16 and leaves Femme the 5 and 9. At 29/36, only the 9 finishes her. If the goal is survival, that is a fine outcome even if she takes the 5. If you need to end the duel now, consider a card that changes the allocation. Double-Fist can leave the 9, but you cannot safely take the 1 and 5 at a four-point gap. A successful Bell can leave both, but the base card can fail. Compare its weaker outcome before you play it.</p>
-      <p>If your gap is at least seven, Double-Fist can take the 1 and 5 and force the 9 onto Femme. A base Blessing on that 9 before Double-Fist turns the same play into Overkill: Femme reaches 47/36, one above the target.</p>
+      <p>If your gap is at least seven, Double-Fist can take the 1 and 5 and force the 9 onto Femme. A base Blessing on that 9 before Double-Fist turns the same play into Overkill. Femme reaches 47/36, one above the target.</p>
+      <h3>Three mistakes to catch before you pick</h3>
+      <ul>
+        <li><strong>Reading the bottle’s base value under an active rule.</strong> At 11/18 a base 5 fits, but Double makes it 10 and puts you at 21.</li>
+        <li><strong>Counting on the original bottle order.</strong> Lock In shuffles the lineup. If you need the 9, use Check before a card that starts selection.</li>
+        <li><strong>Counting a big hit as Overkill in a draw.</strong> Femme at 46/36 meets the ten-point margin. If your own glass also takes you to your cap, both sides hit their limits and the match is a draw.</li>
+      </ul>
     </Panel>
     <Panel title="Cards and Femme’s Deceptions" id="rules"><div className={content.feature}>
       <GameplayShot shot="triple-rule"/>
