@@ -13,7 +13,7 @@ async function CopyrightNotice() {
 export default function AppFooter() {
   return <footer className={styles.footer}>
     <div className={"container " + styles.footerTop}>
-      <a href="/" className={styles.brand}><Image src="/logo.png" alt="" width={38} height={38} unoptimized/><span><strong>{name}</strong><small>Wiki · Fan Hub · Strategy Guides</small></span></a>
+      <a href="/" className={styles.brand}><Image src="/logo.png" alt="" width={256} height={256} unoptimized/><span><strong>{name}</strong><small>Wiki · Fan Hub · Strategy Guides</small></span></a>
       <nav aria-label="Footer navigation">{nav.map(item=><a key={item.href} href={item.href}>{item.label}</a>)}<a href="/media">Media</a></nav>
       <div className={styles.socials}>
         <a href={links.discord} aria-label="WHO YOU on Discord"><Gamepad2 size={20}/></a>

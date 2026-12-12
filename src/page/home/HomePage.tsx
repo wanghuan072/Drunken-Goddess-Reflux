@@ -29,8 +29,13 @@ const stats = [
   [String(endings.length),"Total endings",Trophy,"/endings"],
 ] as const;
 const videoThumb = (id: string) => "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+const homeQuestionTitles: Readonly<Record<string, string>> = {
+  "What is the character’s name in Drunken Goddess Reflux?": "Who is the demon across the table?",
+  "How much does Drunken Goddess Reflux cost?": "How much does the game cost?",
+  "Is Drunken Goddess Reflux coming to PS5?": "Is the game coming to PS5?",
+};
 const homeQuestions = [
-  ...faq,
+  ...faq.map(([question, answer]) => [homeQuestionTitles[question] ?? question, answer]),
   ["How can I tell whether the next shot is safe?", "Subtract your current intoxication from your cap and use the displayed ABV after any active rule. At 10/14 you have four points of room, so a 1 is safe while a 5 and a 9 are both too high. A shot worth exactly four reaches the cap. If only one glass is safe, identify it with Check, use a card that skips your drink, or Change the bottles before you Lock In."],
   ["What happens if we both reach our limits?", "The duel is a draw when both meters hit their caps on the same turn. To win, you must remain below yours. To Overkill, you also need Femme to finish at least ten over hers. At a Femme cap of 30, a final 39 wins without Overkill and a final 40 reaches the Overkill threshold."],
   ["Which card should I use first?", "Start with information or a glass adjustment. If you need to leave the strongest glass to Femme, reveal it with Check and use Demon’s Blessing on it before using Double-Fist. Double-Fist moves straight to the pick. Only use it if the two glasses you plan to drink fit under your own cap."],
@@ -44,7 +49,7 @@ export default function HomePage() {
   return <>
     <link rel="preload" as="image" href="/images/gameplay/femme-leaning.webp"/>
     <section className={s.hero}>
-      <div className={s.heroArt}><Image fill unoptimized loading="eager" fetchPriority="high" sizes="(max-width: 768px) 100vw, 66vw" src={shotUrl("femme-leaning")} alt={gameplay["femme-leaning"][0]}/></div>
+      <div className={s.heroArt}><Image width={1600} height={900} unoptimized loading="eager" fetchPriority="high" src={shotUrl("femme-leaning")} alt={gameplay["femme-leaning"][0]}/></div>
       <div className={"container "+s.heroInner}>
         <div className={s.heroCopy}>
           <p className={s.eyebrow}>The unofficial wiki &amp; fan hub</p>
@@ -65,7 +70,7 @@ export default function HomePage() {
         <section className={s.panel} aria-labelledby="meet">
           <div className={s.character}>
             <a className={s.characterArt} href="/femme-soule" aria-label="Explore Femme Soule">
-              <Image fill sizes="(max-width: 768px) 42vw, 330px" unoptimized src={shotUrl("femme-table")} alt={gameplay["femme-table"][0]}/>
+              <Image width={1600} height={900} unoptimized src={shotUrl("femme-table")} alt={gameplay["femme-table"][0]}/>
             </a>
             <div><h2 id="meet">Meet Femme Soule</h2><p className={s.role}>The Demon of Drink</p>
               <p>Nanahira voices the demon across the table. See Femme’s portraits and learn what changes when she calls a new rule.</p>
@@ -99,14 +104,14 @@ export default function HomePage() {
           <ul className={s.guideList}>{guides.map(guide=>{
             const shot: Shot = guide.slug==="best-cards" ? "check-card" : "bar-mirror";
             return <li key={guide.slug}><a href={"/guides/"+guide.slug}>
-              <div className={s.guideArt}><Image src={shotUrl(shot)} alt={gameplay[shot][0]} fill sizes="(max-width: 768px) 86px, 150px" unoptimized/></div><span className={s.guideBody}><span className={s.guideTag}>{guide.type}</span><strong>{guide.name}</strong><small>{guide.description}</small></span><ChevronRight size={18}/>
+              <div className={s.guideArt}><Image src={shotUrl(shot)} alt={gameplay[shot][0]} width={1600} height={900} unoptimized/></div><span className={s.guideBody}><span className={s.guideTag}>{guide.type}</span><strong>{guide.name}</strong><small>{guide.description}</small></span><ChevronRight size={18}/>
             </a></li>;
           })}</ul>
         </section>
         <section className={s.panel} aria-labelledby="media">
           <div className={s.panelHead}><CirclePlay/><div><h2 id="media">Music &amp; Media</h2><p>The official theme, trailers and fan creations.</p></div><a href="/media">All Media <ArrowRight size={14}/></a></div>
           <div className={s.music}>
-            <a href="/media/song" className={s.musicArt} aria-label="Play DEMON’S SHOT"><Image src={videoThumb(videos.song.id)} alt="Official DEMON’S SHOT music video thumbnail" fill sizes="(max-width:768px) 80vw, 400px" unoptimized/><span><Play size={19} fill="currentColor"/></span></a>
+            <a href="/media/song" className={s.musicArt} aria-label="Play DEMON’S SHOT"><Image src={videoThumb(videos.song.id)} alt="Official DEMON’S SHOT music video thumbnail" width={480} height={360} unoptimized/><span><Play size={19} fill="currentColor"/></span></a>
             <div><h3>DEMON’S SHOT</h3><p>Aiobahn +81 feat. DEMONDICE</p><small>Official theme song for<br/>Drunken Goddess Reflux</small><a className={s.primary} href="/media/song"><Play size={14} fill="currentColor"/> Watch Music Video <ArrowUpRight size={14}/></a></div>
           </div>
           <ul className={s.mediaLinks}>{([["Animations","animations",ImageIcon],["Trailers","trailers",Film],["Memes","memes",Smile]] as const).map(([label,slug,Icon])=><li key={slug}><a href={slug==="memes"?"/media/memes":"/media#"+slug}><Icon size={24}/>{label}</a></li>)}</ul>
@@ -117,7 +122,7 @@ export default function HomePage() {
         <section className={s.panel} aria-labelledby="about-game">
           <div className={s.panelHead}><Gamepad2/><div><h2 id="about-game">About the Game</h2><p>Release, price, platforms and system requirements.</p></div></div>
           <div className={s.game}>
-            <a className={s.gameArt} href={links.steam} aria-label="Drunken Goddess Reflux on Steam"><Image src={shotUrl("triple-rule")} alt="" fill sizes="180px" unoptimized/><strong>Drunken<br/>Goddess <em>Reflux</em></strong></a>
+            <a className={s.gameArt} href={links.steam} aria-label="Drunken Goddess Reflux on Steam"><Image src={shotUrl("triple-rule")} alt="" width={1600} height={900} unoptimized/><strong>Drunken<br/>Goddess <em>Reflux</em></strong></a>
             <dl>{[["Release date","Dec 8, 2026"],["US base price",`${usSteamPrices.base} USD`],["Platform","Windows (Steam)"],["Developer","Alliance Arts, WHO YOU"],["Publisher","Alliance Arts"],["Languages","15 interfaces"],["Genre","Adventure, Casual, Indie"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
             <div className={s.gameActions}><a className={s.primary} href={links.steam}>View on Steam <ArrowUpRight size={14}/></a><a className={s.secondary} href="/game-info/price">Price & DLC</a><a className={s.secondary} href="/game-info#platforms">Supported Platforms</a></div>
           </div>

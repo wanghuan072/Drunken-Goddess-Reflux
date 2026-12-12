@@ -29,7 +29,7 @@ export default function AppHeader({ index }: { index: SearchEntry[] }) {
 
   return <header className={styles.header}>
     <div className={"container " + styles.headerInner}>
-      <a href="/" className={styles.brand}><Image src="/logo.png" alt="" width={38} height={38} unoptimized/><span><strong>{name}</strong><small>Wiki · Fan Hub · Strategy Guides</small></span></a>
+      <a href="/" className={styles.brand}><Image src="/logo.png" alt="" width={256} height={256} unoptimized/><span><strong>{name}</strong><small>Wiki · Fan Hub · Strategy Guides</small></span></a>
       <nav id="main-nav" className={styles.nav} data-open={mobile} aria-label="Main navigation">
         {nav.map(({label,href,children}) => {
           const Icon = icons[href];
