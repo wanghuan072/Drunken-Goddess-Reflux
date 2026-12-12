@@ -24,6 +24,12 @@ import JsonLd from "@/seo/JsonLd";
 import { DrinkStrengthChart, PlayerLevelTable, ShowdownCurve } from "@/page/catalog/WikiDataVisuals";
 import { AchievementNotes, CardIndexNotes, DrinkNotes, ProgressionNotes, RuleNotes } from "@/page/catalog/CatalogNotes";
 
+import { cardWorkedTurns } from "@/data/strategy/card-worked-turns";
+import { cardOpenings } from "@/data/strategy/card-openings";
+import { CardRankNotes, ComboScenarios, ProgressionReference } from "./DeepReference";
+import { endingChecks } from "@/data/endings/route-checks";
+import layout from "@/style/page/field-guide.module.css";
+
 type Guide = (typeof guides)[number];
 type WikiEntry = (typeof catalog)[WikiCategory][number];
 const wikiIndex: [string,string][] = [["Wiki","/wiki"]];
@@ -44,8 +50,8 @@ const soulImages: Readonly<Partial<Record<string,string>>> = soulArtwork;
 const endingImages: Readonly<Partial<Record<string,(typeof endingArtwork)[keyof typeof endingArtwork]>>> = endingArtwork;
 const cardLinkNames = [...catalog.cards,...catalog.drinks,...catalog.souls,...catalog.deceptions];
 const wikiIntroductions = {
-  drinks: "Drunken Goddess Reflux Drinks & ABV covers all 12 bottles. Compare their base strengths, see which souls add House Specials, and check how Femme’s rules change what you can safely drink.",
-  achievements: "Use this Drunken Goddess Reflux Steam Achievements checklist to track all 35 unlocks. Open the spoiler controls when you want to see the hidden achievements and their conditions.",
+  drinks: "The 12 Drunken Goddess Reflux drinks range from Water at −3 to Astaquila, whose strength changes with Femme’s meter. Compare their base strengths, see which souls add House Specials, and check how Femme’s rules change what you can safely drink.",
+  achievements: "Track all 35 Drunken Goddess Reflux achievements, including Steam unlocks for drinks, card plays, and story decisions. Open the spoiler controls when you want to see the hidden achievements and their conditions.",
   souls: "Drunken Goddess Reflux Souls can add drinks to the table, unlock stronger cards, or change your limit. See which upgrade you need before you spend your coins.",
   deceptions: "Drunken Goddess Reflux Deceptions change the duel after Femme drinks her third glass. Look up what a rule does to your hand, the glasses, or the conditions for a win.",
   progression: "Drunken Goddess Reflux Progression covers player levels, story keys and 99 Showdowns. Check the next limit or unlock before choosing how to spend your coins.",
@@ -110,13 +116,13 @@ export function WikiCategoryPage({ category }: {category:keyof typeof wikiCatego
     return {...item,category,artwork,hidden:category==="achievements"&&item.type==="Hidden",href:"#"+item.slug,related:item.related?.map(canonicalContentHref)};
   });
   return <PageFrame trail={[...wikiIndex,[title,"/wiki/"+category]]} title={wikiHeadings[category]} description={wikiIntroductions[category]}>
-    {category==="progression"&&<SectionNav entries={[["Story limits","#femme-limits"],["Player levels","#player-levels"],["Key items","#items"],["99 Showdowns","#showdowns"]]}/>}
+    {category==="progression"&&<SectionNav entries={[["Story limits","#femme-limits"],["Player levels","#player-levels"],["Key items","#items"],["Milestones","#milestones"],["99 Showdowns","#showdowns"]]}/>}
     {visual&&<Panel title={title+" in play"}><div className={contentStyles.feature}><GameplayShot shot={visual.shot}/><div><p>{visual.caption}</p><a href={visual.href}>{visual.label} →</a></div></div></Panel>}
     {category==="drinks"&&<SectionNav entries={[["All drinks","#drink-catalog"],["ABV comparison","#drink-strength"]]}/>}
     <Panel title={category==="deceptions"?"Drunken Goddess Reflux Deceptions by rule":category==="souls"?"Drunken Goddess Reflux Souls by type":category==="progression"?"Drunken Goddess Reflux Progression at a glance":title} id={category==="achievements"?"achievement-list":category==="drinks"?"drink-catalog":undefined}>
       {category==="deceptions"&&<><p>Femme proposes a Deception after every third glass she drinks. Later in the story, two can appear together. Look up the rule you see on the table, and check the coin cost in your match before you reroll.</p><p>The developer’s guide lists 15 rules. This page covers 17 entries across the four story levels and 99 Showdowns, including Inferno Seven and Blind Shuffle. Each entry’s level range shows where it is listed. Additional unlocks, exact triggers and costs may need a separate check.</p></>}
-      {category==="drinks"&&<p>Check the ABV against the space left on your meter. Drink a House Special yourself to get its card on the next draw. Astaquila has no fixed ABV. Check Femme’s meter after her <a href="/wiki/deceptions#astaquila">Astaquila Deception</a> halves it.</p>}
-      {category==="achievements"&&<p>Tick each Steam achievement as you unlock it. Use the spoiler switch when you’re ready to see the names and conditions for hidden achievements.</p>}
+      {category==="drinks"&&<p>When comparing Drunken Goddess Reflux drinks, start with the space left on your meter. Drink a House Special yourself to get its card on the next draw. Astaquila has no fixed ABV. Check Femme’s meter after her <a href="/wiki/deceptions#astaquila">Astaquila Deception</a> halves it.</p>}
+      {category==="achievements"&&<p>Several Drunken Goddess Reflux achievements share a location: the restroom, Femme’s room, or the final glass. Tick the achievement after its own condition is met. Use the spoiler switch when you’re ready to see the names and conditions for hidden achievements.</p>}
       <Collection entries={entries}/>
     </Panel>
     {category==="drinks"&&<Panel title="Drink strength at a glance" id="drink-strength"><DrinkStrengthChart/></Panel>}
@@ -130,7 +136,6 @@ export function WikiCategoryPage({ category }: {category:keyof typeof wikiCatego
       <a href="/endings">Track the story endings →</a>
     </Panel>}
     {category==="progression"&&<>
-      <ProgressionNotes/>
       <Panel title="Femme’s intoxication limit by story round" id="femme-limits">
         <p><strong>Story Level</strong> follows the required matches and key decisions. <strong>Player LEVEL</strong> rises with intoxication earned and changes candles and starting cards.</p>
         <table className={contentStyles.table}><thead><tr><th>Story level</th><th>Straight · rounds 1–3</th><th>Strong · rounds 1–3</th></tr></thead><tbody>{storyLimits.map((limits,i)=><tr key={i}><th scope="row">{i+1}</th><td>{limits.join(" / ")}</td><td>{limits.map(limit=>limit*1.5).join(" / ")}</td></tr>)}</tbody></table>
@@ -149,6 +154,8 @@ export function WikiCategoryPage({ category }: {category:keyof typeof wikiCatego
         })}</dl>
         {group==="showdowns"&&<><p>You can skip five rounds for 400 coins or ten for 800 coins. <a href="/endings#a-toast-to-hell">Read the A Toast to Hell route</a>.</p><ShowdownCurve/><ShowdownBudget/></>}
       </Panel>)}
+      <ProgressionNotes/>
+      <ProgressionReference/>
     </>}
     <Panel title="Back to the duel"><PageLinks entries={[{href:"/game-info/gameplay",name:"Duel rules and Overkill"},{href:"/guides/best-cards",name:"Card combinations"},{href:"/endings",name:"Ending routes"}]}/></Panel>
     <ItemList entries={entries.filter(entry=>!entry.hidden&&category!=="achievements").map(entry=>({...entry,href:wikiHref(category,entry.slug)}))}/>
@@ -160,11 +167,21 @@ export function CardsPage() {
     const drinkHref=card.related?.find(href=>href.startsWith("/wiki/drinks/"));
     const drink=catalog.drinks.find(item=>drinkHref?.endsWith("/"+item.slug));
     const acquisition=drink&&{name:drink.name,href:wikiHref("drinks",drink.slug)};
-    return {...card,category:"cards",href:wikiHref("cards",card.slug),hidden:false,acquisition};
+    return {...card,category:"cards",href:wikiHref("cards",card.slug),hidden:false,acquisition,requirements:cardNotes[card.slug]?.ranks.map(([minimum])=>minimum),workedTurn:cardWorkedTurns.get(card.slug)};
   });
   return <PageFrame trail={cardsIndex} title="Drunken Goddess Reflux Cards" description="Compare all 12 Drunken Goddess Reflux cards, including ten you can play and two status effects. Check when each is available and what to pair it with.">
-    <Panel title="Find a card"><p>If your card is greyed out, compare its required intoxication with your current meter. House Specials come from drinking the matching bottle. The two status cards change how much intoxication each glass adds.</p><Collection mode="cards" entries={entries}/></Panel>
+    <SectionNav entries={[["Card library","#card-library"],["Rank requirements","#card-requirements"]]}/>
+    <Panel title="Find a card" id="card-library">
+      <div className={layout.libraryIntro}>
+        <div><GameplayShot shot="check-card"/></div>
+        <div><p>If your card is greyed out, compare its required intoxication with your current meter. House Specials come from drinking the matching bottle. The two status cards change how much intoxication each glass adds.</p>
+        <a href="/guides/best-cards#combo-matchups">Card combinations by matchup →</a></div>
+      </div>
+      <p>Search by card name or filter by type to update both the rank table and the cards below. Open a worked turn on any card for a base-rank example and the condition that can make it fail.</p>
+      <Collection mode="cards" entries={entries}/>
+    </Panel>
     <CardIndexNotes/>
+    <CardRankNotes/>
     <Playbook/>
     <ItemList entries={entries}/>
   </PageFrame>;
@@ -192,9 +209,10 @@ export function CardPage({ entry }: {entry:WikiEntry}) {
   const drink = related.find(({href})=>href.startsWith("/wiki/drinks#"));
   const soul = related.find(({href})=>href.startsWith("/wiki/souls#"));
   const isStatus = entry.type==="Status";
-  return <PageFrame trail={[...cardsIndex,[entry.name,current]]} title={`${entry.name} in Drunken Goddess Reflux`} description={`${entry.name} is ${isStatus?"a status effect":"a playable card"} in Drunken Goddess Reflux. ${entry.description}`}>
+  const heading = entry.slug==="heaven-or-hell"||entry.slug==="bad-buzz" ? `${entry.name} card` : entry.name;
+  return <PageFrame trail={[...cardsIndex,[entry.name,current]]} title={`${heading} in Drunken Goddess Reflux`} description={cardOpenings[entry.slug] ?? entry.description}>
     {cardNote&&<SectionNav entries={[[isStatus?"Status effect":"How to get it","#card-effect"],["Worked turn","#worked-turn"],["Effects by level","#card-levels"],["Card pairing","#card-pairing"]]}/>}
-    <Panel id="card-effect" title={`${entry.name} ${isStatus?"status effect":"effect and unlock"}`}><div className={artworkStyles.detail}>
+    <Panel id="card-effect" title={`${heading} ${isStatus?"status effect":"effect and unlock"}`}><div className={artworkStyles.detail}>
       <CardArtwork key={entry.slug} slug={entry.slug} name={entry.name}/>
       <div><p><strong>{entry.type}</strong></p>
       {entry.required!==undefined&&<p>Intoxication needed at Lv. 1 <strong>{entry.required}</strong></p>}
@@ -213,7 +231,12 @@ export function EndingsPage() {
   return <PageFrame trail={endingsIndex} title="All 11 Drunken Goddess Reflux Endings" description="Track all 11 Drunken Goddess Reflux endings and look up the next branch when you need it. The tracker hides ending names until you reveal them. Walkthroughs below contain spoilers.">
     <Panel title="Drunken Goddess Reflux Endings tracker"><Collection mode="endings" entries={entries}/><p>Your checkmarks are saved in this browser.</p></Panel>
     <Panel title="Choices to make before you advance" id="route-order">
-      <ol><li>On a fresh save with no candles, your first loss can give you Perdition. For the restroom routes, wait until you have at least one candle left.</li><li>When Femme returns both keys in Level 3, try the door before collecting the third Cursed Soul if you want Riveder Le Stelle. With all three, that choice leads to Cocytus.</li><li>Visit Femme’s room after a Level 3 Overkill. Look at the painting before you leave if you’re also going for Pandora’s Box.</li><li>Pick up the Goddess Fragment before choosing to close Hell. The two Level 4 endings split at the final glass, and <strong>Keep Toasting</strong> opens 99 Showdowns in Hell.</li></ol>
+      <ol className={layout.routeChoices}>
+        <li><GameplayShot shot="stairs"/><div><h3>Losing a duel</h3><p>On a fresh save with no candles, your first loss can give you Perdition. For the restroom routes, wait until you have at least one candle left.</p></div></li>
+        <li><GameplayShot shot="bar-mirror"/><div><h3>Opening the two-key door</h3><p>When Femme returns both keys in Level 3, try the door before collecting the third Cursed Soul if you want Riveder Le Stelle. With all three, that choice leads to Cocytus.</p></div></li>
+        <li><GameplayShot shot="femme-table"/><div><h3>Unlocking Femme’s room</h3><p>Visit Femme’s room after a Level 3 Overkill. Look at the painting before you leave if you’re also going for Pandora’s Box.</p></div></li>
+        <li><div className={layout.fragmentArt}><Image src="/images/wiki/items/goddess-fragment.webp" alt="Goddess Fragment key with a white rose, as shown in-game" width={320} height={320} unoptimized/></div><div><h3>Picking the final glass</h3><p>Pick up the Goddess Fragment before choosing to close Hell. The two Level 4 endings split at the final glass, and <strong>Keep Toasting</strong> opens 99 Showdowns in Hell.</p></div></li>
+      </ol>
       <p>The game uses two kinds of level. Story Level decides which key, conversation, or set of duels is available. Player LEVEL affects your starting hand, candles, and limit. If you need the Golden Key and have already raised your player level, count wins in story Level 2, then check the wall mirror. The same three-win rule opens the Silver Soul in story Level 1. When both are in hand and you move on, Femme takes the keys for the Level 3 matches.</p>
       <p>Keep the two door routes separate from the third key route. The Cursed Souls influence what happens when you try to open the two-key door. They do not replace the Goddess Fragment. To get the fragment, win by Overkill from Level 3, enter Femme’s room, and look for Lustful Soul I. Once Asmoretto enters the bottle pool, drink it to get Pukey Kiss. Activate the card in a winning duel and collect the drop before choosing to close Hell.</p>
       <p>If you want both painting and room outcomes, do the first painting during a visit when you can still walk around the room. Inspect the restroom painting during a later visit after a loss, then check the painting beside the armor. For a loss route, read the candles before you start. A defeat without a candle can end the run before you get access to the restroom. The separate Darling Died route uses the stairs after a heavy loss.</p>
@@ -224,8 +247,10 @@ export function EndingsPage() {
       <div className={contentStyles.walkthroughs}>{endings.map(ending=>{
         const artwork=endingImages[ending.slug];
         return <details key={ending.slug}><summary><span>{ending.name}</span><small>{ending.type}</small></summary>
-        <div id={ending.slug}><p>{ending.description}</p><ol>{ending.steps.map(step=><li key={step}>{step}</li>)}</ol>
+        <div id={ending.slug} className={layout.routeBody}>
+        <div className={layout.routeSteps}><div><p>{ending.description}</p><ol>{ending.steps.map(step=><li key={step}>{step}</li>)}</ol>
         {(ending.slug==="goddess-regained"||ending.slug==="paradise-lost")&&<p>Still missing the third key? Follow the <a href="/guides/goddess-fragment">Goddess Fragment walkthrough</a> before advancing.</p>}
+        </div><aside className={layout.routeCheck}><h3>Check the trigger in your save</h3><p>{endingChecks[ending.slug]}</p></aside></div>
         {artwork&&<EndingArtwork name={ending.name} artwork={artwork}/>}</div>
       </details>;
       })}</div>
@@ -274,11 +299,11 @@ export function GuidePage({ guide }: {guide: Guide}) {
   const anchors: Record<string,string> = {"How to get an Overkill":"overkill"};
   const sectionId = (heading: string, index: number) => anchors[heading] ?? "step-"+(index+1);
   const cardGuide=guide.slug==="best-cards";
-  return <PageFrame trail={[...guidesIndex,[guide.name,path]]} title={guide.name} description={`${guide.name} in Drunken Goddess Reflux. ${guide.description}`}>
+  return <PageFrame trail={[...guidesIndex,[guide.name,path]]} title={cardGuide?"Drunken Goddess Reflux Best Cards & Drinking Combinations":guide.name} description={cardGuide?"Use this Drunken Goddess Reflux best cards guide to plan the turn in front of you: take a safe glass, force a finish, or win by Overkill to unlock Femme’s room.":`${guide.name} in Drunken Goddess Reflux. ${guide.description}`}>
     <div className={contentStyles.articleLayout}>
       <aside className={contentStyles.articleAside}><Panel title="On this page">
         <p className={contentStyles.articleMeta}>By the <a href="/legal/about-us">{publisher.name}</a></p>
-        <nav aria-label="Guide sections"><ul>{guide.sections.map(([heading],i)=><li key={heading}><a href={"#"+sectionId(heading,i)}>{heading}</a></li>)}{cardGuide&&<><li><a href="#combinations">Card combinations</a></li><li><a href="#practice">Try a worked turn</a></li></>}</ul></nav>
+        <nav aria-label="Guide sections"><ul>{guide.sections.map(([heading],i)=><li key={heading}><a href={"#"+sectionId(heading,i)}>{heading}</a></li>)}{cardGuide&&<><li><a href="#combinations">Card combinations</a></li><li><a href="#combo-matchups">Matchups and worked turns</a></li><li><a href="#practice">Try a worked turn</a></li></>}</ul></nav>
       </Panel></aside>
       <article className={contentStyles.articleBody}>
         {cardGuide?<Panel title="Best Cards & Drinking Combinations for this turn"><ul>
@@ -295,10 +320,9 @@ export function GuidePage({ guide }: {guide: Guide}) {
         {guide.sections.map(([heading,body],i)=><Panel title={heading} id={sectionId(heading,i)} key={heading}>
           <p>{body}</p>
           {cardGuide&&heading==="Put setup before selection"&&<figure className={editorial.guideFigure}><figcaption><a href="/cards/double-fist">Double-Fist</a> starts the pick immediately. Reveal or boost the glass you want to leave for Femme before committing.</figcaption><Image src="/images/cards/thumbs/double-fist.webp" width={226} height={400} alt="Double-Fist Lv. 1 card" unoptimized/></figure>}
-          {cardGuide&&heading==="Adapt to the active Deception"&&<GameplayShot shot="triple-rule"/>}
           {!cardGuide&&heading==="Check your route before the finale"&&<figure className={editorial.guideFigure}><figcaption>The Goddess Fragment appears as a white rose on the third key. <a href="/wiki/progression#goddess-fragment">View the item in the Wiki</a>.</figcaption><Image src="/images/wiki/items/goddess-fragment.webp" width={320} height={320} alt="Goddess Fragment pickup artwork" unoptimized/></figure>}
         </Panel>)}
-        {cardGuide&&<><ComboGuide/><Panel title="Try a worked turn" id="practice"><CardPractice/><p>To practice without relying on a guessed shuffle, enter the three actual glass values and compare all the rows that match the outcome you need. The lab separates a normal finish from an Overkill.</p></Panel></>}
+        {cardGuide&&<><ComboGuide/><ComboScenarios/><Panel title="Try a worked turn" id="practice"><CardPractice/><p>To practice without relying on a guessed shuffle, enter the three actual glass values and compare all the rows that match the outcome you need. The lab separates a normal finish from an Overkill.</p></Panel></>}
         {!cardGuide&&<Panel title="Troubleshoot the Goddess Fragment route">
           <h3>The room door is still closed</h3>
           <p>Look at the match that just finished. The room route needs a Level 3 or later Overkill. A regular win moves the story win count but cannot substitute for that result. At 72/78, Femme needs only 6 more to lose but 16 more for Overkill. If a single normal 9 finishes her at 81, that is three above the cap. Prepare a stronger shot or a clean two-glass play and keep your own total below its limit. A simultaneous cap produces a draw.</p>

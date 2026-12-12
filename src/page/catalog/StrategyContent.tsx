@@ -5,6 +5,8 @@ import { tactics, type CardNote } from "@/lib/data/strategy";
 import { cardDecisions } from "@/data/strategy/card-decisions";
 import { cardQuestions } from "@/data/strategy/card-questions";
 import s from "@/style/strategy.module.css";
+import GameplayShot from "@/components/content/GameplayShot";
+import layout from "@/style/page/field-guide.module.css";
 
 const titleFor = (slug:string) => catalog.cards.find(card=>card.slug===slug)?.name??slug;
 
@@ -21,14 +23,14 @@ export function Playbook() {
 
 export function TurnRules() {
   return <Panel title="How to play a showdown" id="turn-order">
-    <ol className={s.turn}>
+    <div className={layout.turnLayout}><ol className={layout.turnSteps}>
       <li><strong>Read the three bottles.</strong> Before the shuffle, compare each ABV against your gap, calculated as maximum minus current intoxication. A drink equal to the gap reaches your limit.</li>
       <li><strong>Lock In or Change.</strong> Take the free Change if every glass is unsafe or none gives you the finish you need. Extra Changes compete with soul purchases for your coins.</li>
       <li><strong>Play your setup cards.</strong> Use Check after the shuffle if seeing what’s in a glass would change your pick. Play any modifier before a card that sends you straight to glass selection.</li>
       <li><strong>Settle both meters.</strong> You select first, and Femme drinks from the remaining glasses. A simultaneous cap is a draw. If only Femme reaches her cap, you win. Add ten more to her cap for the Overkill target.</li>
       <li><strong>Explore the result.</strong> A win sends you back into the bar. A loss with a candle leads to the restroom. Look for soul upgrades and use the wall mirror when a story key becomes available.</li>
     </ol>
-    <div className={s.example}><h3>Only one glass is safe</h3><p>At <strong>10/14</strong> with drinks worth <strong>1, 5 and 9</strong>, you need the 1. Revealing the 9 rules out one glass but leaves you guessing between the other two. Before you Lock In, use the free Change if you’d rather look for two safe picks.</p><a href="/guides/best-cards#practice">Try this turn in the Card Lab →</a></div>
+    <div className={layout.turnExample}><GameplayShot shot="check-card"/><h3>Only one glass is safe</h3><p>At <strong>10/14</strong> with drinks worth <strong>1, 5 and 9</strong>, you need the 1. Revealing the 9 rules out one glass but leaves you guessing between the other two. Before you Lock In, use the free Change if you’d rather look for two safe picks.</p><a href="/guides/best-cards#practice">Try this turn in the Card Lab →</a></div></div>
   </Panel>;
 }
 

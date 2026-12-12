@@ -150,3 +150,15 @@
   .collection[data-mode="cards"] .recordActions :is(a,label),.endingGroup .recordActions :is(a,label){min-height:44px}
 }
 .explorerImage{position:relative;max-width:1000px;background:#201323;border:1px solid var(--border);border-radius:12px;overflow:hidden}.explorerImage img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}.explorerImage button{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:2px solid #ffadd8;background:#341325;color:white;font-weight:800;box-shadow:0 4px 13px #10030c}.explorerImage button[aria-pressed=true],.actions button[aria-pressed=true]{background:#b3447e}.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}.gallery h3{margin-bottom:8px}
+
+.cardRequirements{border:1px solid var(--border);border-radius:10px;background:#201426;scroll-margin-top:20px}
+.cardRequirements caption{padding:10px;text-align:left;color:var(--muted);background:#34213a;font-size:.88rem}
+.cardRequirements th,.cardRequirements td{font-variant-numeric:tabular-nums}
+.cardRequirements th[scope=col]{background:#2b1d30;white-space:nowrap}
+.cardRequirements tbody tr:nth-child(even){background:#2b1c30}
+.cardRequirements tbody tr:last-child>*{border-bottom:0}
+
+.cardWorkedTurn{grid-column:1/-1;padding:0 10px;border:1px solid var(--border);border-radius:7px;background:#241729}
+.cardWorkedTurn summary{padding:8px 0;color:var(--accent);font-size:.88rem;cursor:pointer}
+.cardWorkedTurn p{margin:0 0 10px;font-size:.86rem;line-height:1.55}
+.cardWorkedTurn p>strong{color:var(--gold)}

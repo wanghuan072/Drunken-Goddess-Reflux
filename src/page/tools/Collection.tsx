@@ -5,8 +5,9 @@ import { ArrowUpRight, BookOpen, Check, Eye, Heart, KeyRound, LockKeyhole, Searc
 import Image from "next/image";
 import { progressId, useProgress } from "@/lib/storage/progress";
 import s from "@/style/page/tools.module.css";
+import strategy from "@/style/strategy.module.css";
 
-type Entry = {slug:string;category:string;name:string;description:string;type:string;href:string;hidden:boolean;verificationStatus:string;abv?:number;required?:number;cost?:number;costStatus?:string;condition?:string;related?:string[];artwork?:{src:string;size:number;alt:string};acquisition?:{name:string;href:string}};
+type Entry = {slug:string;category:string;name:string;description:string;type:string;href:string;hidden:boolean;verificationStatus:string;abv?:number;required?:number;cost?:number;costStatus?:string;condition?:string;related?:string[];artwork?:{src:string;size:number;alt:string};acquisition?:{name:string;href:string};requirements?:readonly (number|string)[];workedTurn?:{requirement:string;use:string;failure:string}};
 const labels: Record<string,string> = {endings:"Endings",achievements:"Achievements",cards:"Cards",drinks:"Drinks",souls:"Souls",deceptions:"Deceptions",items:"Key Items",guides:"Guides",progression:"Progression",coins:"Coins",showdowns:"Showdowns"};
 const displayLabel = (entry:Entry,spoiler:boolean) => !spoiler&&entry.hidden ? (entry.category==="endings"?"Hidden ending":"Hidden achievement") : entry.name;
 const endingGroups = [["bad","Bad Endings",Skull],["true","True / True? Endings",KeyRound],["happy","Happy Endings",Heart]] as const;
@@ -61,6 +62,12 @@ export default function Collection({ entries, mode = "wiki" }: {entries: Entry[]
         {!concealed && <><p>{entry.description}</p>{entry.abv!==undefined&&<small>Base ABV {entry.abv}</small>}{entry.required!==undefined&&<small>Base requirement {entry.required}</small>}{entry.cost!==undefined&&<small>{entry.cost} coins{entry.costStatus==="reported"?" · reported":""}</small>}{entry.condition&&<small>{entry.condition}</small>}</>}
         {entry.acquisition&&<small>Draw after drinking <a href={entry.acquisition.href}>{entry.acquisition.name}</a></small>}
       </div>
+      {entry.workedTurn&&<details className={s.cardWorkedTurn}>
+        <summary>Worked turn<span className="sr-only"> for {entry.name}</span></summary>
+        <p><strong>{entry.workedTurn.requirement}</strong></p>
+        <p>{entry.workedTurn.use}</p>
+        <p>{entry.workedTurn.failure}</p>
+      </details>}
       <div className={s.recordActions}>
         {tracked && <label className={s.check}><input type="checkbox" aria-label={name+" completed"} checked={completed} onChange={()=>toggle(progressId(entry.category,entry.slug))}/><span className={s.checkBox}><Check size={12} aria-hidden="true"/></span> Completed</label>}
         {(!concealed || entry.category==="endings") && entry.category!=="achievements" && entry.href !== "#"+entry.slug && <a href={entry.href}>{entry.category==="endings"?name+" guide":entry.category==="cards"?name+" card effects":name+" details"}<ArrowUpRight size={15} aria-hidden="true"/></a>}
@@ -115,6 +122,16 @@ export default function Collection({ entries, mode = "wiki" }: {entries: Entry[]
     {entries.some(entry=>entry.hidden)&&<label className={s.spoilers}><Eye size={17} aria-hidden="true"/> Reveal spoilers <input type="checkbox" checked={spoilers} onChange={event=>setSpoilers(event.target.checked)}/></label>}
     </div>
     {!selected.length&&<p className={s.empty} role="status"><BookOpen size={22} aria-hidden="true"/>No matching entries.</p>}
+    {mode==="cards"&&selected.length>0&&<div id="card-requirements" className={`${strategy.table} ${s.cardRequirements}`} tabIndex={0} role="region" aria-label="Filtered intoxication requirements">
+      <table>
+        <caption>Intoxication requirements for the cards shown below</caption>
+        <thead><tr><th scope="col">Card</th>{["Lv. 1","Lv. 2","Lv. 3","MAX"].map(rank=><th key={rank} scope="col">{rank}</th>)}</tr></thead>
+        <tbody>{selected.map(entry=><tr key={entry.slug}>
+          <th scope="row"><a href={entry.href}>{entry.name}</a></th>
+          {entry.type==="Status" ? <td colSpan={4}>Status · no play requirement</td> : entry.requirements?.map((minimum,index)=><td key={index}>{minimum}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>}
     {isEndings?groups.map(({key,label,Icon,visible})=>visible.length>0&&<section key={key} id={key} data-tone={key} className={s.endingGroup}><h3><Icon size={22} aria-hidden="true"/>{label}</h3>{rows(visible)}</section>):rows(selected)}
   </div>;
 }
