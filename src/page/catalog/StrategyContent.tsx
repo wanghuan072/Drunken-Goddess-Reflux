@@ -2,6 +2,8 @@ import { ArrowRight, FlaskConical, Shield, Target } from "lucide-react";
 import { PageLinks, Panel } from "@/components/content/Content";
 import { catalog } from "@/lib/data/catalog";
 import { tactics, type CardNote } from "@/lib/data/strategy";
+import { cardDecisions } from "@/data/strategy/card-decisions";
+import { cardQuestions } from "@/data/strategy/card-questions";
 import s from "@/style/strategy.module.css";
 
 const titleFor = (slug:string) => catalog.cards.find(card=>card.slug===slug)?.name??slug;
@@ -68,6 +70,14 @@ export function CardDetails({ slug, note, isStatus, scenarioId }: { slug:string;
       <p><a href={`/cards/${pairing.card}`}>See how {titleFor(pairing.card)} works →</a></p>
       {combos.length>0&&<PageLinks entries={combos.map(tactic=>({href:"/guides/best-cards#"+tactic.id,name:tactic.name,description:tactic.goal}))}/>}
     </Panel>
+    {cardDecisions[slug]?.map(([heading,...paragraphs])=><Panel title={heading} key={heading}>
+      {paragraphs.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
+    </Panel>)}
+    {cardQuestions[slug]&&<Panel title={`${titleFor(slug)} questions at the table`}>
+      <dl>{cardQuestions[slug].map(([question,answer])=><div key={question}>
+        <dt><strong>{question}</strong></dt><dd>{answer}</dd>
+      </div>)}</dl>
+    </Panel>}
   </>;
 }
 

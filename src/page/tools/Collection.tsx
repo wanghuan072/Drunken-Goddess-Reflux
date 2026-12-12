@@ -63,8 +63,8 @@ export default function Collection({ entries, mode = "wiki" }: {entries: Entry[]
       </div>
       <div className={s.recordActions}>
         {tracked && <label className={s.check}><input type="checkbox" aria-label={name+" completed"} checked={completed} onChange={()=>toggle(progressId(entry.category,entry.slug))}/><span className={s.checkBox}><Check size={12} aria-hidden="true"/></span> Completed</label>}
-        {(!concealed || entry.category==="endings") && entry.category!=="achievements" && entry.href !== "#"+entry.slug && <a href={entry.href} aria-label={(entry.category==="endings"?"View ending guide: ":"Read more: ")+name}>{entry.category==="endings"?"View ending guide":"Read more"}<ArrowUpRight size={15} aria-hidden="true"/></a>}
-        {!concealed&&entry.category==="achievements"&&entry.related?.[0]&&<a href={entry.related[0]}>Unlock guide <ArrowUpRight size={15} aria-hidden="true"/></a>}
+        {(!concealed || entry.category==="endings") && entry.category!=="achievements" && entry.href !== "#"+entry.slug && <a href={entry.href}>{entry.category==="endings"?name+" guide":entry.category==="cards"?name+" card effects":name+" details"}<ArrowUpRight size={15} aria-hidden="true"/></a>}
+        {!concealed&&entry.category==="achievements"&&entry.related?.[0]&&<a href={entry.related[0]}>{name} unlock steps <ArrowUpRight size={15} aria-hidden="true"/></a>}
       </div>
     </li>;
   })}</ul>;

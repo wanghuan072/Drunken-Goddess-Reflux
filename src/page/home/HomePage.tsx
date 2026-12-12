@@ -29,6 +29,16 @@ const stats = [
   [String(endings.length),"Total endings",Trophy,"/endings"],
 ] as const;
 const videoThumb = (id: string) => "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+const homeQuestions = [
+  ...faq,
+  ["How can I tell whether the next shot is safe?", "Subtract your current intoxication from your cap and use the displayed ABV after any active rule. At 10/14 you have four points of room, so a 1 is safe while a 5 and a 9 are both too high. A shot worth exactly four reaches the cap. If only one glass is safe, identify it with Check, use a card that skips your drink, or Change the bottles before you Lock In."],
+  ["What happens if we both reach our limits?", "The duel is a draw when both meters hit their caps on the same turn. To win, you must remain below yours. To Overkill, you also need Femme to finish at least ten over hers. At a Femme cap of 30, a final 39 wins without Overkill and a final 40 reaches the Overkill threshold."],
+  ["Which card should I use first?", "Start with information or a glass adjustment. If you need to leave the strongest glass to Femme, reveal it with Check and use Demon’s Blessing on it before using Double-Fist. Double-Fist moves straight to the pick. Only use it if the two glasses you plan to drink fit under your own cap."],
+  ["How do I get the Silver and Golden Keys?", "Win three matches in story Level 1 and check the wall mirror for the Silver Soul. In story Level 2, win another three and return to the mirror for the Golden Soul. Raising your Player LEVEL gives resources for the duel. The keys depend on the story wins and mirror interaction."],
+  ["What do I do if Femme has already returned both keys?", "You can try the door while holding the returned keys, or work on the Goddess Fragment for the Level 4 route. If you want the two-key endings, the number of Cursed Souls you carry changes the door result. If you want the third key, use the Goddess Fragment walkthrough before asking to close Hell."],
+  ["How much does the DLC change the ending route?", "The base game includes the story endings. The Special Darling Edition groups the base game with the soundtrack and Digital Artworks. Buy the extras for the music or artwork. The in-game key conditions and final-glass choices are part of the base game."],
+  ["Does the ending tracker read my Steam save?", "The on-site tracker saves the boxes you tick in this browser. It does not read Steam’s achievements or the game save. Use the spoiler switch when you want to see the names, and mark a route after confirming the outcome in your own game."],
+];
 
 export default function HomePage() {
   return <>
@@ -39,7 +49,7 @@ export default function HomePage() {
         <div className={s.heroCopy}>
           <p className={s.eyebrow}>The unofficial wiki &amp; fan hub</p>
           <h1>Drunken Goddess <em>Reflux</em></h1>
-          <p className={s.lead}>In Japan it’s called <strong>{japaneseTitle}</strong>. At Femme Soule’s table, the goal is simple: push her to her limit and stay below your own. Look up a card or find the next step to an ending.</p>
+          <p className={s.lead}>In <strong>Drunken Goddess Reflux</strong>, you win by pushing Femme Soule to her limit while staying below your own. The same game appears in Japan as <strong>{japaneseTitle}</strong>. Look up a card or find the next step to an ending.</p>
           <div className={s.heroActions}>
             <a className={s.primary} href={links.steam}><Gamepad2 size={22}/> Play on Steam <ArrowUpRight size={15}/></a>
             <a className={s.secondary} href="/endings"><GitFork size={21}/> All Endings</a>
@@ -64,7 +74,7 @@ export default function HomePage() {
           </div>
         </section>
         <section className={`${s.panel} ${s.endingOverview}`} aria-labelledby="glance">
-          <div className={s.panelHead}><UserRound/><h2 id="glance">All Endings at a Glance</h2><a href="/endings" className={s.count}>11 Endings</a></div>
+          <div className={s.panelHead}><UserRound/><h2 id="glance">Drunken Goddess Reflux Endings</h2><a href="/endings" className={s.count}>11 Endings</a></div>
           <ul className={s.endings}>
             {([["7","Bad Endings","bad",Skull],["2","True / True? Endings","true",KeyRound],["2","Happy Endings","happy",Heart]] as const).map(([n,label,filter,Icon])=>
               <li key={filter}><a href={"/endings#"+filter}><Icon size={28}/><strong>{n}</strong><small>{label}</small></a></li>)}
@@ -74,7 +84,7 @@ export default function HomePage() {
 
       <div className={s.row}>
         <section className={`${s.panel} ${s.wikiPanel}`} aria-labelledby="wiki">
-          <div className={s.panelHead}><BookOpen/><div><h2 id="wiki">Explore the Wiki</h2><p>Look up drinks, souls, rules and progression.</p></div><a href="/wiki">Browse Wiki <ArrowRight size={14}/></a></div>
+          <div className={s.panelHead}><BookOpen/><div><h2 id="wiki">Drunken Goddess Reflux Wiki</h2><p>Look up drinks, souls, rules and progression.</p></div><a href="/wiki">Browse Wiki <ArrowRight size={14}/></a></div>
           <ul className={s.tiles}>{wiki.map(([label,sub,slug,Icon])=><li key={slug}><a href={slug==="items"?"/wiki/progression#items":"/wiki/"+slug}><Icon size={27}/><strong>{label}</strong><small>{sub}</small></a></li>)}</ul>
         </section>
         <section className={`${s.panel} ${s.playPanel}`} aria-labelledby="gameplay">
@@ -89,7 +99,7 @@ export default function HomePage() {
           <ul className={s.guideList}>{guides.map(guide=>{
             const shot: Shot = guide.slug==="best-cards" ? "check-card" : "bar-mirror";
             return <li key={guide.slug}><a href={"/guides/"+guide.slug}>
-              <div className={s.guideArt}><Image src={shotUrl(shot)} alt="" fill sizes="(max-width: 768px) 86px, 150px" unoptimized/></div><span className={s.guideBody}><span className={s.guideTag}>{guide.type}</span><strong>{guide.name}</strong><small>{guide.description}</small></span><ChevronRight size={18}/>
+              <div className={s.guideArt}><Image src={shotUrl(shot)} alt={gameplay[shot][0]} fill sizes="(max-width: 768px) 86px, 150px" unoptimized/></div><span className={s.guideBody}><span className={s.guideTag}>{guide.type}</span><strong>{guide.name}</strong><small>{guide.description}</small></span><ChevronRight size={18}/>
             </a></li>;
           })}</ul>
         </section>
@@ -113,9 +123,17 @@ export default function HomePage() {
           </div>
         </section>
         <section className={s.panel} aria-labelledby="faq">
-          <div className={s.panelHead}><CircleHelp/><h2 id="faq">Frequently Asked Questions</h2></div><Faq questions={faq}/>
+          <div className={s.panelHead}><CircleHelp/><h2 id="faq">Frequently Asked Questions</h2></div><Faq questions={homeQuestions}/>
         </section>
       </div>
+
+      <section className={s.panel} aria-labelledby="gameplay-overview">
+        <div className={s.panelHead}><Gamepad2/><h2 id="gameplay-overview">What to do in your first few showdowns</h2></div>
+        <p>Start by reading the three bottles before they are shuffled. A low-value Hellmouth is worth 1 and a base Hellquila is worth 5. Look at your limit and Femme’s limit separately. One glass can be safe for you and too strong for her, or the reverse. If the lineup leaves no safe route, the first bottle Change each turn is free. Once you lock in, you use cards before you pick. Femme picks from what you leave, and then both meters settle.</p>
+        <p>After each showdown, check where you wake up. A win sends you back into Pandemonium to look for souls and the next story conversation. A loss with a candle sends you to the restroom, where the mirror and stairs matter to separate routes. The bars on the duel screen reset for a new match. Your Player LEVEL has a different job from story Level: the former affects your limit, starting cards, and candles, while story progress opens new matches, key items, and choices.</p>
+        <p>If you are unsure where to spend your coins, choose a soul for a problem you have had at the table. Greedy Soul I adds the bottle that draws Demon’s Blessing when you drink it. Wrathful Soul I adds the bottle that draws Breakthrough, which can spare you a dangerous shot in a later turn. Lost Souls upgrade the Basic cards together. See the <a href="/wiki/souls">soul unlocks and upgrades</a> before spending on a new bottle or a stronger card.</p>
+        <p>When Femme changes a rule, read its effect before picking another glass. Under Double, the five-point Hellquila becomes ten. Under Brain Fog, the card you expected to play may need a higher meter. Find the active change in <a href="/wiki/deceptions">Femme’s rule list</a>. For the third key, switch from trying to win any round to planning a Level 3 Overkill and a later winning match with Pukey Kiss. The <a href="/guides/goddess-fragment">Goddess Fragment walkthrough</a> puts those two matches in order.</p>
+      </section>
 
       <section className={s.panel} aria-labelledby="updates">
         <div className={s.panelHead}><CalendarDays/><h2 id="updates">Latest Updates</h2><a href="/game-info#updates">All Updates <ArrowRight size={14}/></a></div>
