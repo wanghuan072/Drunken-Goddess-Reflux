@@ -44,7 +44,7 @@ Logo-brand. Original favicon-ready mark for an independent gothic tavern game fa
 
 ## Sitemap updates
 
-The local `npm run build` command also updates `src/seo/page-revisions.json`. The `npm run seo:update` command runs the same process. The script compares each URL’s prerendered main content, title, description, links, media and structured data. If the revision ledger changes, it runs a second build to include the new dates in the sitemap. Layout-only rebuilds and footer copyright updates keep the previous dates. Commit the generated ledger with the content changes so Vercel can reuse the dates. Vercel checks the committed records against the build and reports any missing or stale revisions.
+The local `npm run build` command also updates `src/seo/page-revisions.json`. The `npm run seo:update` command runs the same process. The script compares each URL’s prerendered main content, title, description, links, media and structured data. If the revision ledger changes, it runs a second build to include the new dates in the sitemap. Layout-only rebuilds and footer copyright updates keep the previous dates. Commit the generated ledger with the content changes so Vercel can reuse the dates. Vercel builds from the committed ledger. The local release audit checks for missing or stale revisions in the prerendered content.
 
 For a release check, set `NEXT_PUBLIC_SITE_URL=https://drunkengoddessreflux.com` locally, rebuild and run `npm run audit:release`. Vercel production enables indexing automatically. Local and preview builds also show the production URLs in `/sitemap.xml` for inspection. They keep `noindex` on their pages and omit the sitemap declaration from `robots.txt` when indexing is disabled.
 

@@ -9,8 +9,14 @@ const ledger = "src/seo/page-revisions.json";
 const today = new Date().toISOString().slice(0, 10);
 const seed = process.argv.includes("--seed");
 const rebuild = process.argv.includes("--rebuild");
-// A fresh Vercel checkout cannot carry a generated ledger into the next build.
-const check = process.argv.includes("--check") || (rebuild && process.env.VERCEL === "1");
+const check = process.argv.includes("--check");
+// Vercel injects deployment-specific markup and starts from a fresh checkout.
+// Use the revision ledger generated and committed with the content.
+if (rebuild && !check && process.env.VERCEL === "1") {
+  console.log("Using the committed sitemap revision ledger on Vercel.");
+  process.exit(0);
+}
+
 const previous = JSON.parse(readFileSync(ledger, "utf8"));
 const assetHashes = new Map();
 
