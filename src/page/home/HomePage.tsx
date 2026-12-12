@@ -146,6 +146,10 @@ export default function HomePage() {
         <small className={s.checked}>US Steam price checked {usSteamPrices.checked}. Gameplay screenshots by Alliance Arts / Steam.</small>
       </section>
     </div>
-    <JsonLd value={{"@graph":[{"@type":"WebSite","@id":siteUrl+"/#website",name,description,url:siteUrl+"/",inLanguage:"en",publisher:{"@id":publisher["@id"]}},publisher]}}/>
+    <JsonLd value={{"@graph":[
+      {"@type":"WebSite","@id":siteUrl+"/#website",name,description,url:siteUrl+"/",inLanguage:"en",publisher:{"@id":publisher["@id"]}},
+      publisher,
+      {"@type":"VideoGame",name,alternateName:japaneseTitle,gamePlatform:"Steam",datePublished:"2026-12-08"},
+    ]}}/>
   </>;
 }

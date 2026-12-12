@@ -6,9 +6,12 @@ import { name, siteUrl } from "@/config/site";
 import { searchIndex } from "@/lib/search";
 import "@/style/globals.css";
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: name,
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
 };
 
