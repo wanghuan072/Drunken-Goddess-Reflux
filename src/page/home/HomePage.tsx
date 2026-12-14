@@ -118,26 +118,34 @@ export default function HomePage() {
         </section>
       </div>
 
-      <div className={s.row} data-ratio="game">
-        <section className={s.panel} aria-labelledby="about-game">
-          <div className={s.panelHead}><Gamepad2/><div><h2 id="about-game">About the Game</h2><p>Release, price, platforms and system requirements.</p></div></div>
-          <div className={s.game}>
-            <a className={s.gameArt} href={links.steam} aria-label="Drunken Goddess Reflux on Steam"><Image src={shotUrl("triple-rule")} alt="" width={1600} height={900} unoptimized/><strong>Drunken<br/>Goddess <em>Reflux</em></strong></a>
-            <dl>{[["Release date","Dec 8, 2026"],["US base price",`${usSteamPrices.base} USD`],["Platform","Windows (Steam)"],["Developer","Alliance Arts, WHO YOU"],["Publisher","Alliance Arts"],["Languages","15 interfaces"],["Genre","Adventure, Casual, Indie"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            <div className={s.gameActions}><a className={s.primary} href={links.steam}>View on Steam <ArrowUpRight size={14}/></a><a className={s.secondary} href="/game-info/price">Price & DLC</a><a className={s.secondary} href="/game-info#platforms">Supported Platforms</a></div>
-          </div>
-        </section>
-        <section className={s.panel} aria-labelledby="faq">
-          <div className={s.panelHead}><CircleHelp/><h2 id="faq">Frequently Asked Questions</h2></div><Faq questions={homeQuestions}/>
-        </section>
-      </div>
+      <section className={s.panel} aria-labelledby="about-game">
+        <div className={s.panelHead}><Gamepad2/><div><h2 id="about-game">About the Game</h2><p>Release, price, platforms and system requirements.</p></div></div>
+        <div className={s.game}>
+          <a className={s.gameArt} href={links.steam} aria-label="Drunken Goddess Reflux on Steam"><Image src={shotUrl("triple-rule")} alt="" width={1600} height={900} unoptimized/><strong>Drunken<br/>Goddess <em>Reflux</em></strong></a>
+          <dl>{[["Release date","Dec 8, 2026"],["US base price",`${usSteamPrices.base} USD`],["Platform","Windows (Steam)"],["Developer","Alliance Arts, WHO YOU"],["Publisher","Alliance Arts"],["Languages","15 interfaces"],["Genre","Adventure, Casual, Indie"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <div className={s.gameActions}><a className={s.primary} href={links.steam}>View on Steam <ArrowUpRight size={14}/></a><a className={s.secondary} href="/game-info/price">Price & DLC</a><a className={s.secondary} href="/game-info#platforms">Supported Platforms</a></div>
+        </div>
+      </section>
+      <section className={s.panel} aria-labelledby="faq">
+        <div className={s.panelHead}><CircleHelp/><h2 id="faq">Frequently Asked Questions</h2></div>
+        <div className={s.faqColumns}>
+          <Faq questions={homeQuestions.slice(0,7)}/>
+          <Faq questions={homeQuestions.slice(7)}/>
+        </div>
+      </section>
 
       <section className={s.panel} aria-labelledby="gameplay-overview">
         <div className={s.panelHead}><Gamepad2/><h2 id="gameplay-overview">What to do in your first few showdowns</h2></div>
-        <p>Start by reading the three bottles before they are shuffled. A low-value Hellmouth is worth 1 and a base Hellquila is worth 5. Look at your limit and Femme’s limit separately. One glass can be safe for you and too strong for her, or the reverse. If the lineup leaves no safe route, the first bottle Change each turn is free. Once you lock in, you use cards before you pick. Femme picks from what you leave, and then both meters settle.</p>
-        <p>After each showdown, check where you wake up. A win sends you back into Pandemonium to look for souls and the next story conversation. A loss with a candle sends you to the restroom, where the mirror and stairs matter to separate routes. The bars on the duel screen reset for a new match. Your Player LEVEL has a different job from story Level: the former affects your limit, starting cards, and candles, while story progress opens new matches, key items, and choices.</p>
-        <p>If you are unsure where to spend your coins, choose a soul for a problem you have had at the table. Greedy Soul I adds the bottle that draws Demon’s Blessing when you drink it. Wrathful Soul I adds the bottle that draws Breakthrough, which can spare you a dangerous shot in a later turn. Lost Souls upgrade the Basic cards together. See the <a href="/wiki/souls">soul unlocks and upgrades</a> before spending on a new bottle or a stronger card.</p>
-        <p>When Femme changes a rule, read its effect before picking another glass. Under Double, the five-point Hellquila becomes ten. Under Brain Fog, the card you expected to play may need a higher meter. Find the active change in <a href="/wiki/deceptions">Femme’s rule list</a>. For the third key, switch from trying to win any round to planning a Level 3 Overkill and a later winning match with Pukey Kiss. The <a href="/guides/goddess-fragment">Goddess Fragment walkthrough</a> puts those two matches in order.</p>
+        <div className={s.showdownNotes}>
+          <div>
+            <p>Start by reading the three bottles before they are shuffled. A low-value Hellmouth is worth 1 and a base Hellquila is worth 5. Look at your limit and Femme’s limit separately. One glass can be safe for you and too strong for her, or the reverse. If the lineup leaves no safe route, the first bottle Change each turn is free. Once you lock in, you use cards before you pick. Femme picks from what you leave, and then both meters settle.</p>
+            <p>After each showdown, check where you wake up. A win sends you back into Pandemonium to look for souls and the next story conversation. A loss with a candle sends you to the restroom, where the mirror and stairs matter to separate routes. The bars on the duel screen reset for a new match. Your Player LEVEL has a different job from story Level: the former affects your limit, starting cards, and candles, while story progress opens new matches, key items, and choices.</p>
+          </div>
+          <div>
+            <p>If you are unsure where to spend your coins, choose a soul for a problem you have had at the table. Greedy Soul I adds the bottle that draws Demon’s Blessing when you drink it. Wrathful Soul I adds the bottle that draws Breakthrough, which can spare you a dangerous shot in a later turn. Lost Souls upgrade the Basic cards together. See the <a href="/wiki/souls">soul unlocks and upgrades</a> before spending on a new bottle or a stronger card.</p>
+            <p>When Femme changes a rule, read its effect before picking another glass. Under Double, the five-point Hellquila becomes ten. Under Brain Fog, the card you expected to play may need a higher meter. Find the active change in <a href="/wiki/deceptions">Femme’s rule list</a>. For the third key, switch from trying to win any round to planning a Level 3 Overkill and a later winning match with Pukey Kiss. The <a href="/guides/goddess-fragment">Goddess Fragment walkthrough</a> puts those two matches in order.</p>
+          </div>
+        </div>
       </section>
 
       <section className={s.panel} aria-labelledby="updates">
